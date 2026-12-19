@@ -97,7 +97,26 @@ for (const loc of locs) {
     if (!html.includes('How booking works')) {
       fail(`city+service page missing booking-how section: ${loc}`);
     }
+    if (!/near me/i.test(html)) {
+      fail(`city+service page should target near-me intent: ${loc}`);
+    }
+    if (!html.includes('"@type":"FAQPage"')) {
+      fail(`city+service page missing FAQPage JSON-LD: ${loc}`);
+    }
   }
+}
+
+const nearMeHub = path.join(publicDir, 'near-me', 'index.html');
+if (!fs.existsSync(nearMeHub)) fail('missing /near-me/ hub page');
+const nearMeHtml = fs.readFileSync(nearMeHub, 'utf8');
+if (!nearMeHtml.includes(`rel="canonical" href="${siteUrl}/near-me/"`)) {
+  fail('near-me hub canonical mismatch');
+}
+if (!nearMeHtml.includes('href="/ottawa/') || !nearMeHtml.includes('href="/toronto/')) {
+  fail('near-me hub must link to Ottawa and Toronto service pages');
+}
+if (!locs.includes(`${siteUrl}/near-me/`)) {
+  fail('sitemap must include /near-me/');
 }
 
 const home = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
@@ -107,6 +126,9 @@ if (!home.includes(`rel="canonical" href="${siteUrl}/"`)) {
 if (!home.includes('<h1>')) fail('homepage raw HTML must include an H1');
 if (!home.includes('href="/ottawa/"') || !home.includes('href="/toronto/"')) {
   fail('homepage raw HTML must link to /ottawa/ and /toronto/');
+}
+if (!home.includes('href="/near-me/"')) {
+  fail('homepage raw HTML must link to /near-me/');
 }
 if (!home.includes('href="/ottawa/snow-removal/"') || !home.includes('href="/toronto/snow-removal/"')) {
   fail('homepage raw HTML must link to city+service pages');
@@ -140,6 +162,9 @@ if (!nginx.includes('app\\.luminex-a\\.com/$')) {
 }
 if (!nginx.includes('rewrite ^/ottawa/[^/]+/([^/]+)/$')) {
   fail('nginx must 301 neighbourhood×service URLs to city×service pages');
+}
+if (!nginx.includes('location ^~ /near-me/')) {
+  fail('nginx must serve /near-me/ as static SEO HTML');
 }
 if (!nginx.includes('try_files $uri =404')) {
   fail('nginx must 404 unknown paths instead of SPA-fallback');

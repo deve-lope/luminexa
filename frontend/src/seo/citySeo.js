@@ -1,9 +1,10 @@
 import data from './cities.json';
 
-export function fillCityCopy(str, city, neighbourhood = '') {
+export function fillCityCopy(str, city, neighbourhood = '', service = '') {
   return String(str)
     .replaceAll('{city}', city)
-    .replaceAll('{neighbourhood}', neighbourhood);
+    .replaceAll('{neighbourhood}', neighbourhood)
+    .replaceAll('{service}', service);
 }
 
 export function cityBySlug(slug) {

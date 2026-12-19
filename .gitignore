@@ -33,6 +33,7 @@ docker-data/
 # Generated crawlable SEO HTML (frontend/scripts/write-city-seo.js)
 frontend/public/ottawa/
 frontend/public/toronto/
+frontend/public/near-me/
 frontend/public/alternatives/
 frontend/public/pricing/
 frontend/public/privacy/

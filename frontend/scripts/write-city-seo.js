@@ -11,10 +11,11 @@ const path = require('path');
 const data = require('../src/seo/cities.json');
 const publicDir = path.join(__dirname, '../public');
 
-function fill(str, city, neighbourhood = '') {
+function fill(str, city, neighbourhood = '', service = '') {
   return String(str)
     .replaceAll('{city}', city)
-    .replaceAll('{neighbourhood}', neighbourhood);
+    .replaceAll('{neighbourhood}', neighbourhood)
+    .replaceAll('{service}', service);
 }
 
 function esc(s) {
@@ -85,11 +86,19 @@ function cityLinks() {
 }
 
 function footerLinks() {
+  const near = '<a href="/near-me/">Near me</a>';
   const alt = '<a href="/alternatives/">Alternatives</a>';
   const pricing = '<a href="/pricing/">Pricing</a>';
   const play = '<a href="https://play.google.com/store/apps/details?id=com.luminexa.app">Google Play</a>';
   const ios = '<a href="https://apps.apple.com/ca/app/luminexa/id6804875374">App Store</a>';
-  return `${cityLinks()} · ${alt} · ${pricing} · <a href="/privacy/">Privacy</a> · ${ios} · ${play}`;
+  return `${near} · ${cityLinks()} · ${alt} · ${pricing} · <a href="/privacy/">Privacy</a> · ${ios} · ${play}`;
+}
+
+function serviceFaqFor(cityName, serviceName) {
+  return (data.serviceFaq || []).map((item) => ({
+    q: fill(item.q, cityName, '', serviceName),
+    a: fill(item.a, cityName, '', serviceName),
+  }));
 }
 
 function absoluteAsset(url) {
@@ -351,6 +360,10 @@ function writeCity(city) {
           `<li><a href="/${city.slug}/${n.slug}/">${esc(n.name)}</a></li>`
       )
       .join('');
+    const faq = serviceFaqFor(city.city, c.name.toLowerCase());
+    const faqHtml = faq
+      .map((item) => `<h2>${esc(item.q)}</h2><p>${esc(item.a)}</p>`)
+      .join('\n');
     const body = `
     <p>${esc(c.blurb)}</p>
     ${coverBlock}
@@ -363,9 +376,10 @@ function writeCity(city) {
     <h2>Neighbourhoods in ${esc(city.city)}</h2>
     <p>These pages help you browse locally. Matching is still distance and service-area based:</p>
     <ul>${nhoodLinks}</ul>
+    ${faqHtml}
     <h2>Other jobs in ${esc(city.city)}</h2>
     <ul class="cats">${related}</ul>
-    <p><a href="/${city.slug}/near-me/">Services near me in ${esc(city.city)}</a> · <a href="/${city.slug}/">All ${esc(city.city)} services</a> · <a href="/pricing/">Pricing</a></p>
+    <p><a href="/near-me/">Services near me</a> · <a href="/${city.slug}/near-me/">Near me in ${esc(city.city)}</a> · <a href="/${city.slug}/">All ${esc(city.city)} services</a> · <a href="/pricing/">Pricing</a></p>
   `;
     fs.writeFileSync(
       path.join(dir, 'index.html'),
@@ -377,10 +391,11 @@ function writeCity(city) {
         lead: c.blurb,
         image: data.home.heroImage,
         bodyHtml: body,
-        kicker: city.city,
+        kicker: `${city.city} · Near me`,
         secondaryCtaHref: '/services',
-        secondaryCtaLabel: `Find help in ${city.city}`,
+        secondaryCtaLabel: `Find ${c.name.toLowerCase()} near me`,
         extraLd: [
+          faqSchema(faq),
           {
             '@context': 'https://schema.org',
             '@type': 'Service',
@@ -621,10 +636,106 @@ function sitemapEntry(loc, changefreq, priority, lastmod) {
   return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
 }
 
+function writeNearMeHub() {
+  const hub = data.nearMeHub;
+  if (!hub) return;
+  const outDir = path.join(publicDir, 'near-me');
+  fs.mkdirSync(outDir, { recursive: true });
+
+  const featured = data.categories.filter((c) => c.featured);
+  const cityBlocks = data.cities
+    .map((city) => {
+      const nearCats = nearMeCats(city.city);
+      const links = nearCats
+        .map(
+          (c) =>
+            `<li><a href="/${city.slug}/${c.slug}/">${esc(c.name)} near me in ${esc(
+              city.city
+            )}</a></li>`
+        )
+        .join('');
+      return `
+      <h2>Near me in ${esc(city.city)}</h2>
+      <p><a href="/${city.slug}/near-me/">All services near me in ${esc(
+        city.city
+      )}</a> · <a href="/${city.slug}/">${esc(city.city)} hub</a></p>
+      <ul class="cats">${links}</ul>`;
+    })
+    .join('\n');
+
+  const featuredList = featured
+    .map((c) => {
+      const cityLinksInline = data.cities
+        .map(
+          (city) =>
+            `<a href="/${city.slug}/${c.slug}/">${esc(city.city)}</a>`
+        )
+        .join(' · ');
+      return `<li><strong>${esc(c.name)}</strong> — ${cityLinksInline}</li>`;
+    })
+    .join('');
+
+  const body = `
+    <p>${esc(hub.intro)}</p>
+    <h2>Popular jobs near you</h2>
+    <ul class="cats">${featuredList}</ul>
+    ${cityBlocks}
+    <h2>How “near me” matching works</h2>
+    <p>${esc(
+      fill(
+        data.howToBook ||
+          'Enter your address, browse providers whose service area covers you, and book an open time.',
+        'your city'
+      )
+    )}</p>
+    <p><a href="/services">Open address search</a> · <a href="/pricing/">Pricing</a></p>
+  `;
+
+  fs.writeFileSync(
+    path.join(outDir, 'index.html'),
+    pageHtml({
+      title: hub.title,
+      description: hub.description,
+      canonical: `${data.siteUrl}/near-me/`,
+      h1: hub.h1,
+      lead: hub.intro,
+      image: data.home.heroImage,
+      bodyHtml: body,
+      kicker: 'Near me · Canada',
+      secondaryCtaHref: '/services',
+      secondaryCtaLabel: 'Find help near me',
+      extraLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: hub.title,
+          url: `${data.siteUrl}/near-me/`,
+          description: hub.description,
+          about: { '@type': 'Country', name: 'Canada' },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Local services near me',
+          itemListElement: data.cities.flatMap((city, cityIdx) =>
+            nearMeCats(city.city).map((c, i) => ({
+              '@type': 'ListItem',
+              position: cityIdx * 10 + i + 1,
+              name: `${c.name} near me in ${city.city}`,
+              url: `${data.siteUrl}/${city.slug}/${c.slug}/`,
+            }))
+          ),
+        },
+      ],
+    })
+  );
+}
+
 function writeSitemap() {
   const lastmod = contentLastmod();
   const urls = [sitemapEntry(`${data.siteUrl}/`, 'weekly', '1.0', lastmod)];
 
+  urls.push(sitemapEntry(`${data.siteUrl}/near-me/`, 'weekly', '0.95', lastmod));
   urls.push(sitemapEntry(`${data.siteUrl}/alternatives/`, 'monthly', '0.75', lastmod));
   (data.alternatives?.pages || []).forEach((p) => {
     urls.push(
@@ -692,6 +803,7 @@ Luminexa is a local service booking marketplace for Canada. Customers find nearb
 
 Region: Canada. Launch cities: Ottawa and Toronto, Ontario.
 Website: ${data.siteUrl}/
+Near me hub: ${data.siteUrl}/near-me/
 Ottawa hub: ${data.siteUrl}/ottawa/
 Toronto hub: ${data.siteUrl}/toronto/
 Android app: https://play.google.com/store/apps/details?id=com.luminexa.app
@@ -711,7 +823,8 @@ Luminexa is a customer booking marketplace. Jobber is field-service management s
 
 ${data.siteUrl}/pricing/
 
-Customers: free. Providers: Luminexa Pro $9.99 CAD / month after a free trial.
+Customers: free. Service providers: free to list, publish services, and take bookings.
+Luminexa Pro adds Stripe card payments, advanced analytics, and team seats.
 Card invoice payments: 0.5% Luminexa platform fee; Stripe’s fee is separate.
 
 ## How matching works
@@ -754,12 +867,13 @@ function writePricing() {
     <p>${esc(pricing.customer.priceNote)}</p>
     ${featureList(pricing.customer.features)}
     <p><a href="${esc(pricing.customer.ctaHref)}">${esc(pricing.customer.cta)}</a></p>
-    <h2>${esc(pricing.provider.name)} — ${esc(pricing.provider.price)} ${esc(
-      pricing.provider.currency
-    )} / ${esc(pricing.provider.period)}</h2>
+    <h2>${esc(pricing.provider.name)} — ${esc(pricing.provider.price)}</h2>
     <p>${esc(pricing.provider.priceNote)}</p>
     ${featureList(pricing.provider.features)}
     <p><a href="${esc(pricing.provider.ctaHref)}">${esc(pricing.provider.cta)}</a></p>
+    <h2>${esc(pricing.pro.name)}</h2>
+    <p>${esc(pricing.pro.priceNote)}</p>
+    ${featureList(pricing.pro.features)}
     <h2>${esc(pricing.fees.title)}</h2>
     <p>${esc(pricing.fees.body)}</p>
     ${faqHtml}
@@ -795,8 +909,8 @@ function writePricing() {
             },
             {
               '@type': 'Offer',
-              name: 'Luminexa Pro',
-              price: '9.99',
+              name: 'Service providers',
+              price: '0',
               priceCurrency: 'CAD',
             },
           ],
@@ -870,7 +984,7 @@ function writePrivacy() {
 }
 
 function resetGeneratedDirs() {
-  ['ottawa', 'toronto', 'alternatives', 'pricing', 'privacy'].forEach((rel) => {
+  ['ottawa', 'toronto', 'near-me', 'alternatives', 'pricing', 'privacy'].forEach((rel) => {
     fs.rmSync(path.join(publicDir, rel), { recursive: true, force: true });
   });
 }
@@ -900,6 +1014,7 @@ function write404() {
     <p>That URL is not a Luminexa page.</p>
     <p>
       <a href="/">Home</a> ·
+      <a href="/near-me/">Near me</a> ·
       <a href="/ottawa/">Ottawa</a> ·
       <a href="/toronto/">Toronto</a> ·
       <a href="/pricing/">Pricing</a>
@@ -913,6 +1028,7 @@ function write404() {
 
 resetGeneratedDirs();
 data.cities.forEach(writeCity);
+writeNearMeHub();
 writeAlternatives();
 writePricing();
 writePrivacy();
@@ -920,7 +1036,7 @@ writeSitemap();
 writeLlms();
 write404();
 console.log(
-  `Wrote city, near-me, neighbourhood, alternatives, pricing, and privacy SEO pages for ${data.cities
+  `Wrote city, near-me hub, neighbourhood, alternatives, pricing, and privacy SEO pages for ${data.cities
     .map((c) => c.slug)
     .join(', ')}`
 );

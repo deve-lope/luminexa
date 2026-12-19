@@ -9,6 +9,7 @@ import SeoHead from '../components/SeoHead';
 import PasswordInput from '../components/ui/PasswordInput';
 
 const BENEFITS = [
+  'Free to join — list your business and take bookings at no cost, no card needed',
   'Publish services and prices customers can see before they book',
   'Open your calendar and take real requests — not endless phone tag',
   'Message customers, complete jobs, and issue invoices in one place',
@@ -116,7 +117,7 @@ export default function RegisterBusinessPage() {
     <div className="min-h-[100dvh] bg-luminexa-canvas bg-lx-mesh text-slate-900 lg:h-[100dvh] lg:overflow-hidden">
       <SeoHead
         title="Offer local services on Luminexa"
-        description="Publish your services, prices, and calendar so nearby customers can book you on Luminexa."
+        description="List your business free. Publish your services, prices, and calendar so nearby customers can book you on Luminexa."
         canonical="/register/business"
         app
       />

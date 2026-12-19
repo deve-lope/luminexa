@@ -7,9 +7,9 @@ export const APP_STORE_URL = 'https://apps.apple.com/ca/app/luminexa/id680487537
 export const OG_IMAGE_PATH = '/images/og-home.jpg';
 export const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_PATH}`;
 
-export const HOME_TITLE = 'Luminexa | Book local services across Canada';
+export const HOME_TITLE = 'Luminexa | Find local services near me across Canada';
 export const HOME_DESCRIPTION =
-  'Book local services across Canada — snow removal, car detailing, gardening, cleaning, and more. Enter your address, see prices or request a quote, and pick an open time. Customers use Luminexa free. Launch cities include Ottawa and Toronto.';
+  'Find local service providers near you across Canada — snow removal, car detailing, gardening, cleaning, and more. Enter your address, see prices or request a quote, and pick an open time. Customers use Luminexa free. Launch cities include Ottawa and Toronto.';
 
 export function absUrl(path = '/', host = SITE_URL) {
   if (!path) return `${host}/`;

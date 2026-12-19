@@ -6,8 +6,8 @@
     "https://apps.apple.com/ca/app/luminexa/id6804875374"
   ],
   "home": {
-    "title": "Luminexa | Book local services across Canada",
-    "description": "Book local services across Canada — snow removal, car detailing, gardening, cleaning, and more. Enter your address, see prices or request a quote, and pick an open time. Customers use Luminexa free. Launch cities include Ottawa and Toronto.",
+    "title": "Luminexa | Find local services near me across Canada",
+    "description": "Find local service providers near you across Canada — snow removal, car detailing, gardening, cleaning, and more. Enter your address, see prices or request a quote, and pick an open time. Customers use Luminexa free. Launch cities include Ottawa and Toronto.",
     "heroImage": "/images/og-home.jpg",
     "ogImage": "/images/og-home.jpg"
   },
@@ -23,9 +23,9 @@
       "slug": "snow-removal",
       "name": "Snow removal",
       "featured": true,
-      "title": "Book snow removal in {city} | Luminexa",
-      "description": "Book {city} snow removal on Luminexa. Enter your address, see prices or request a quote, and pick an open time for driveway and walkway clearing.",
-      "h1": "Snow removal in {city}",
+      "title": "Snow removal near me in {city} | Luminexa",
+      "description": "Find snow removal near you in {city}. Enter your address on Luminexa, see local prices or request a quote, and book driveway and walkway clearing.",
+      "h1": "Snow removal near me in {city}",
       "blurb": "Driveway and walkway clearing, salting, and seasonal snow visits from {city} crews who publish real availability on Luminexa.",
       "covers": [
         "Clearing driveways, walkways, and similar outdoor paths after a snowfall",
@@ -39,9 +39,9 @@
       "slug": "car-detailing",
       "name": "Car detailing",
       "featured": true,
-      "title": "Book car detailing in {city} | Luminexa",
-      "description": "Book mobile or local car detailing in {city} on Luminexa. Enter your address, compare interior and exterior jobs, and pick an open time.",
-      "h1": "Car detailing in {city}",
+      "title": "Car detailing near me in {city} | Luminexa",
+      "description": "Find car detailing near you in {city}. Enter your address on Luminexa, compare interior and exterior jobs, and book a mobile or local visit.",
+      "h1": "Car detailing near me in {city}",
       "blurb": "Interior, exterior, and mobile detailing at your home or workplace when a {city} provider serves your area.",
       "covers": [
         "Interior vacuuming, wipe-downs, and similar cabin cleaning when listed",
@@ -55,9 +55,9 @@
       "slug": "gardening",
       "name": "Gardening",
       "featured": true,
-      "title": "Book gardening in {city} | Luminexa",
-      "description": "Book {city} gardening and lawn help on Luminexa — planting, weeding, hedges, and yard care. See prices or request a quote, then pick an open time.",
-      "h1": "Gardening in {city}",
+      "title": "Gardening near me in {city} | Luminexa",
+      "description": "Find gardening and lawn help near you in {city}. Book planting, weeding, hedges, and yard care on Luminexa when a provider covers your address.",
+      "h1": "Gardening near me in {city}",
       "blurb": "Planting, weeding, hedges, and seasonal garden care from {city} crews who list real availability.",
       "covers": [
         "Planting, weeding, and bed cleanup when listed on the service",
@@ -70,9 +70,9 @@
     {
       "slug": "home-cleaning",
       "name": "Home cleaning",
-      "title": "Book house cleaning in {city} | Luminexa",
-      "description": "Find {city} house cleaners on Luminexa. Enter your address, see prices or request a quote for regular cleans, deep cleans, or move-out jobs, and pick an open slot.",
-      "h1": "House cleaning in {city}",
+      "title": "House cleaning near me in {city} | Luminexa",
+      "description": "Find house cleaners near you in {city}. Enter your address on Luminexa, see prices or request a quote, and book regular cleans, deep cleans, or move-out jobs.",
+      "h1": "House cleaning near me in {city}",
       "blurb": "Book {city} cleaners for weekly visits, deep cleans, windows, and move-out jobs. See who serves your postal code and pick an open slot.",
       "covers": [
         "Recurring or one-off house cleaning when the provider lists it",
@@ -85,9 +85,9 @@
     {
       "slug": "yard-outdoors",
       "name": "Yard & outdoors",
-      "title": "Book lawn and yard work in {city} | Luminexa",
-      "description": "Book {city} lawn care, leaf cleanup, hedges, snow, and seasonal yard jobs on Luminexa. Enter your address and compare local crews with open times.",
-      "h1": "Lawn and yard work in {city}",
+      "title": "Lawn care near me in {city} | Luminexa",
+      "description": "Find lawn and yard work near you in {city}. Book mowing, leaf cleanup, hedges, snow, and seasonal jobs on Luminexa when a crew covers your address.",
+      "h1": "Lawn and yard work near me in {city}",
       "blurb": "Mowing, leaf cleanup, snow, and garden help from {city} crews who list real availability — not just a phone number.",
       "covers": [
         "Mowing, leaf cleanup, and similar lawn visits when listed",
@@ -100,9 +100,9 @@
     {
       "slug": "auto-vehicles",
       "name": "Auto & vehicles",
-      "title": "Book mobile auto service in {city} | Luminexa",
-      "description": "Find mobile tire, car detailing, and auto helpers in {city} on Luminexa. Enter your address and book a visit at your home or workplace.",
-      "h1": "Mobile auto service in {city}",
+      "title": "Mobile auto service near me in {city} | Luminexa",
+      "description": "Find mobile tire, car detailing, and auto help near you in {city}. Enter your address on Luminexa and book a visit at home or work.",
+      "h1": "Mobile auto service near me in {city}",
       "blurb": "{city} mobile techs for tires, car detailing, jump starts, and similar jobs. The provider comes to you when they serve your area.",
       "covers": [
         "Mobile tire work, jump starts, and similar vehicle help when listed",
@@ -115,9 +115,9 @@
     {
       "slug": "handyman-repairs",
       "name": "Handyman & repairs",
-      "title": "Book a handyman in {city} | Luminexa",
-      "description": "Book {city} handyman jobs on Luminexa — mounting, assembly, and small home repairs. See prices or request a quote, then pick an open time.",
-      "h1": "Handyman and small repairs in {city}",
+      "title": "Handyman near me in {city} | Luminexa",
+      "description": "Find a handyman near you in {city}. Book mounting, assembly, and small home repairs on Luminexa when a provider covers your address.",
+      "h1": "Handyman near me in {city}",
       "blurb": "TV mounts, furniture assembly, and minor fixes. {city} handypeople publish what they offer and when they can come.",
       "covers": [
         "Furniture assembly, mounting, and similar small jobs when listed",
@@ -130,9 +130,9 @@
     {
       "slug": "plumbing",
       "name": "Plumbing",
-      "title": "Book a plumber in {city} | Luminexa",
-      "description": "Find {city} plumbers for faucets, toilets, clogs, and minor leaks. Enter your address on Luminexa, then book or request a visit.",
-      "h1": "Plumbing in {city}",
+      "title": "Plumber near me in {city} | Luminexa",
+      "description": "Find a plumber near you in {city} for faucets, toilets, clogs, and minor leaks. Enter your address on Luminexa and book or request a visit.",
+      "h1": "Plumbing near me in {city}",
       "blurb": "Faucets, toilets, clogs, and small leaks. Browse {city} plumbers who take bookings or requests through Luminexa.",
       "covers": [
         "Faucet, toilet, and clog jobs when the provider lists them",
@@ -145,9 +145,9 @@
     {
       "slug": "electrical",
       "name": "Electrical",
-      "title": "Book an electrician in {city} | Luminexa",
-      "description": "Book {city} electrical help for outlets, fixtures, and fans on Luminexa. See local providers, prices or quotes, and available times.",
-      "h1": "Electrical help in {city}",
+      "title": "Electrician near me in {city} | Luminexa",
+      "description": "Find electrical help near you in {city} for outlets, fixtures, and fans. See local providers on Luminexa and book an open time.",
+      "h1": "Electrical help near me in {city}",
       "blurb": "Outlets, fixtures, fans, and troubleshooting from {city} electricians who list services and open slots.",
       "covers": [
         "Outlets, fixtures, fans, and similar listed electrical jobs",
@@ -160,9 +160,9 @@
     {
       "slug": "painting",
       "name": "Painting",
-      "title": "Book painting in {city} | Luminexa",
-      "description": "Find {city} painters for interior and exterior work and touch-ups. Compare local providers on Luminexa and book a start time or request a quote.",
-      "h1": "Painting in {city}",
+      "title": "Painters near me in {city} | Luminexa",
+      "description": "Find painters near you in {city} for interior, exterior, and touch-up work. Compare local providers on Luminexa and book a start time or quote.",
+      "h1": "Painting near me in {city}",
       "blurb": "Interior, exterior, and touch-up painting. {city} painters can show prices or quotes and let you book a start time.",
       "covers": [
         "Interior or exterior painting when listed",
@@ -175,9 +175,9 @@
     {
       "slug": "moving-help",
       "name": "Moving & heavy help",
-      "title": "Book moving help in {city} | Luminexa",
-      "description": "Book {city} movers for loading, furniture moves, and junk haul on Luminexa. Local help with scheduled times — enter your address to see who covers you.",
-      "h1": "Moving and heavy help in {city}",
+      "title": "Movers near me in {city} | Luminexa",
+      "description": "Find moving help near you in {city} for loading, furniture moves, and junk haul. Enter your address on Luminexa to see who covers you.",
+      "h1": "Moving help near me in {city}",
       "blurb": "Load, unload, furniture moves, and junk haul. {city} helpers you can actually schedule.",
       "covers": [
         "Loading, unloading, and furniture moves when listed",
@@ -190,9 +190,9 @@
     {
       "slug": "pet-care",
       "name": "Pet care",
-      "title": "Book pet care in {city} | Luminexa",
-      "description": "Find {city} dog walking, sitting, and basic grooming on Luminexa. Enter your address, see who covers you, and book an open time.",
-      "h1": "Pet care in {city}",
+      "title": "Pet care near me in {city} | Luminexa",
+      "description": "Find dog walking, sitting, and basic grooming near you in {city}. Enter your address on Luminexa and book an open time.",
+      "h1": "Pet care near me in {city}",
       "blurb": "Walking, sitting, and basic grooming from {city} pet sitters and walkers listed on Luminexa.",
       "covers": [
         "Dog walking and drop-in visits when listed",
@@ -205,9 +205,9 @@
     {
       "slug": "personal-beauty",
       "name": "Personal / beauty",
-      "title": "Book hair and beauty in {city} | Luminexa",
-      "description": "Book {city} hair, nails, barber, and wellness appointments on Luminexa when studios list open times. See prices or request a quote.",
-      "h1": "Hair, nails, and beauty in {city}",
+      "title": "Hair and beauty near me in {city} | Luminexa",
+      "description": "Find hair, nails, barber, and wellness near you in {city}. Book appointments on Luminexa when studios list open times.",
+      "h1": "Hair and beauty near me in {city}",
       "blurb": "Hair, nails, barber, and wellness — often studio-based in {city}. Book a chair when the provider is listed.",
       "covers": [
         "Hair, barber, nails, and similar appointments when listed",
@@ -316,28 +316,64 @@
       "city": "Ottawa",
       "region": "Ontario",
       "neighbourhoods": [
-        { "slug": "centretown", "name": "Centretown" },
-        { "slug": "the-glebe", "name": "The Glebe" },
-        { "slug": "westboro", "name": "Westboro" },
-        { "slug": "hintonburg", "name": "Hintonburg" },
-        { "slug": "vanier", "name": "Vanier" },
-        { "slug": "nepean", "name": "Nepean" },
-        { "slug": "kanata", "name": "Kanata" },
-        { "slug": "barrhaven", "name": "Barrhaven" },
-        { "slug": "orleans", "name": "Orléans" },
-        { "slug": "stittsville", "name": "Stittsville" },
-        { "slug": "sandy-hill", "name": "Sandy Hill" },
-        { "slug": "alta-vista", "name": "Alta Vista" }
+        {
+          "slug": "centretown",
+          "name": "Centretown"
+        },
+        {
+          "slug": "the-glebe",
+          "name": "The Glebe"
+        },
+        {
+          "slug": "westboro",
+          "name": "Westboro"
+        },
+        {
+          "slug": "hintonburg",
+          "name": "Hintonburg"
+        },
+        {
+          "slug": "vanier",
+          "name": "Vanier"
+        },
+        {
+          "slug": "nepean",
+          "name": "Nepean"
+        },
+        {
+          "slug": "kanata",
+          "name": "Kanata"
+        },
+        {
+          "slug": "barrhaven",
+          "name": "Barrhaven"
+        },
+        {
+          "slug": "orleans",
+          "name": "Orléans"
+        },
+        {
+          "slug": "stittsville",
+          "name": "Stittsville"
+        },
+        {
+          "slug": "sandy-hill",
+          "name": "Sandy Hill"
+        },
+        {
+          "slug": "alta-vista",
+          "name": "Alta Vista"
+        }
       ],
       "hub": {
-        "title": "Book local services in Ottawa | Luminexa",
-        "description": "Luminexa helps Ottawa residents book snow removal, car detailing, home cleaning, and other local jobs. Enter your address, see prices or request a quote, and pick an open time. Customers book free.",
-        "h1": "Book local services in Ottawa",
+        "title": "Local services near me in Ottawa | Luminexa",
+        "description": "Find providers near you in Ottawa for snow removal, car detailing, home cleaning, and other local jobs. Enter your address on Luminexa, see prices or request a quote, and pick an open time. Customers book free.",
+        "h1": "Local services near me in Ottawa",
         "intro": "Luminexa is a booking marketplace for everyday jobs in Ottawa — snow removal, car detailing, cleaning, and more. Enter your address or postal code, see providers whose service area covers you, compare listed prices or send a quote request, pick an open time, and message the provider. Customers use Luminexa free. Ottawa is a launch city; the same app works across Canada wherever a provider covers your address."
       },
       "nearMe": {
-        "title": "Local services near me in Ottawa | Luminexa",
-        "description": "Book services near you in Ottawa — snow removal, car detailing, cleaning, and more. Luminexa shows providers whose service area covers your address.",
+        "title": "Services near me in Ottawa | Luminexa",
+        "description": "Find local services near you in Ottawa — snow removal, car detailing, cleaning, gardening, and more. Luminexa shows providers whose service area covers your address. Customers book free.",
         "h1": "Services near me in Ottawa",
         "intro": "Searching for help near you in Ottawa? Enter your address on Luminexa to see providers nearby — only crews whose service area reaches you appear in results. Customers book free."
       },
@@ -369,28 +405,64 @@
       "city": "Toronto",
       "region": "Ontario",
       "neighbourhoods": [
-        { "slug": "downtown", "name": "Downtown" },
-        { "slug": "midtown", "name": "Midtown" },
-        { "slug": "the-beaches", "name": "The Beaches" },
-        { "slug": "leslieville", "name": "Leslieville" },
-        { "slug": "liberty-village", "name": "Liberty Village" },
-        { "slug": "yorkville", "name": "Yorkville" },
-        { "slug": "north-york", "name": "North York" },
-        { "slug": "scarborough", "name": "Scarborough" },
-        { "slug": "etobicoke", "name": "Etobicoke" },
-        { "slug": "east-york", "name": "East York" },
-        { "slug": "the-annex", "name": "The Annex" },
-        { "slug": "parkdale", "name": "Parkdale" }
+        {
+          "slug": "downtown",
+          "name": "Downtown"
+        },
+        {
+          "slug": "midtown",
+          "name": "Midtown"
+        },
+        {
+          "slug": "the-beaches",
+          "name": "The Beaches"
+        },
+        {
+          "slug": "leslieville",
+          "name": "Leslieville"
+        },
+        {
+          "slug": "liberty-village",
+          "name": "Liberty Village"
+        },
+        {
+          "slug": "yorkville",
+          "name": "Yorkville"
+        },
+        {
+          "slug": "north-york",
+          "name": "North York"
+        },
+        {
+          "slug": "scarborough",
+          "name": "Scarborough"
+        },
+        {
+          "slug": "etobicoke",
+          "name": "Etobicoke"
+        },
+        {
+          "slug": "east-york",
+          "name": "East York"
+        },
+        {
+          "slug": "the-annex",
+          "name": "The Annex"
+        },
+        {
+          "slug": "parkdale",
+          "name": "Parkdale"
+        }
       ],
       "hub": {
-        "title": "Book local services in Toronto | Luminexa",
-        "description": "Luminexa helps Toronto residents book snow removal, car detailing, home cleaning, and other local jobs. Enter your address, see prices or request a quote, and pick an open time. Customers book free.",
-        "h1": "Book local services in Toronto",
+        "title": "Local services near me in Toronto | Luminexa",
+        "description": "Find providers near you in Toronto for snow removal, car detailing, home cleaning, and other local jobs. Enter your address on Luminexa, see prices or request a quote, and pick an open time. Customers book free.",
+        "h1": "Local services near me in Toronto",
         "intro": "Luminexa is a booking marketplace for everyday jobs in Toronto — snow removal, car detailing, cleaning, and more. Enter your address or postal code, see providers whose service area covers you, compare listed prices or send a quote request, pick an open time, and message the provider. Customers use Luminexa free. Toronto is a launch city; the same app works across Canada wherever a provider covers your address."
       },
       "nearMe": {
-        "title": "Local services near me in Toronto | Luminexa",
-        "description": "Book services near you in Toronto — snow removal, car detailing, cleaning, and more. Luminexa shows providers whose service area covers your address.",
+        "title": "Services near me in Toronto | Luminexa",
+        "description": "Find local services near you in Toronto — snow removal, car detailing, cleaning, gardening, and more. Luminexa shows providers whose service area covers your address. Customers book free.",
         "h1": "Services near me in Toronto",
         "intro": "Searching for help near you in Toronto? Enter your address on Luminexa to see providers nearby — only crews whose service area reaches you appear in results. Customers book free."
       },
@@ -417,5 +489,29 @@
         }
       ]
     }
-  ]
+  ],
+  "serviceFaq": [
+    {
+      "q": "How do I find {service} near me in {city}?",
+      "a": "Open Luminexa, enter your {city} address or postal code, then choose {service}. You only see providers whose service area covers that address — matching is by distance, not a city-wide phone list."
+    },
+    {
+      "q": "Is {service} on Luminexa free for customers?",
+      "a": "Yes. Customers use Luminexa free. You see a listed price or request a quote, pick an open time, and message the provider about the job."
+    },
+    {
+      "q": "Will every {city} provider show up for {service}?",
+      "a": "No. A provider appears only if you are inside both your search radius and their service area, and they have published that service. Availability varies by neighbourhood."
+    },
+    {
+      "q": "Can I book {service} near me today?",
+      "a": "If a provider who covers your address has an open slot, yes. Browse after you enter your address, compare listed times, and book or send a request."
+    }
+  ],
+  "nearMeHub": {
+    "title": "Find local services near me | Luminexa",
+    "description": "Find providers near you across Canada — snow removal, car detailing, cleaning, gardening, and more. Enter your address on Luminexa to see who covers you. Launch cities include Ottawa and Toronto.",
+    "h1": "Find local services near me",
+    "intro": "Looking for help near you? Luminexa shows local service providers whose service area reaches your address — snow removal, car detailing, house cleaning, gardening, and more across Canada. Enter your address or postal code, compare prices or request a quote, and pick an open time. Customers use it free. Ottawa and Toronto are launch cities."
+  }
 }

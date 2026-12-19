@@ -484,12 +484,13 @@ function SplitShowcase() {
           <p className="mt-4 text-base leading-relaxed text-slate-600">
             Publish services and prices, open your calendar, take requests, complete jobs, and
             issue invoices — built for lawn crews, cleaners, mobile techs, and local trades.
+            Listing your business on Luminexa is free.
           </p>
           <a
             href={`${APP_URL}/register/business`}
             className="mt-8 inline-flex min-h-[48px] w-fit items-center rounded-full border border-teal-700/20 bg-white px-6 text-sm font-semibold text-teal-800 shadow-sm transition hover:border-teal-600 hover:bg-teal-50"
           >
-            Start offering services
+            List your business free
           </a>
         </motion.div>
 
@@ -577,6 +578,9 @@ function SiteFooter() {
         <div className="flex flex-wrap gap-4 text-sm font-medium text-slate-600">
           <a href={`${APP_URL}/services`} className="hover:text-teal-700">
             Find help
+          </a>
+          <a href="/near-me/" className="hover:text-teal-700">
+            Near me
           </a>
           <a href="/ottawa/" className="hover:text-teal-700">
             Ottawa

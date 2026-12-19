@@ -1,12 +1,12 @@
 {
   "title": "Pricing | Luminexa",
-  "description": "Customers use Luminexa free. Providers run the business on Luminexa Pro for $9.99 CAD / month after a free trial. See every feature included.",
-  "h1": "Simple pricing",
-  "lead": "Customers book for free. Businesses run schedule, bookings, and invoices on Luminexa Pro.",
+  "description": "Luminexa is free for customers and free for service providers. List your business, publish services, and take bookings at no cost. Luminexa Pro adds card payments, advanced analytics, and team seats.",
+  "h1": "Free for customers. Free for providers.",
+  "lead": "Customers book for free. Businesses list services, open their calendar, and take bookings for free. Pro adds extra tools for growing teams.",
   "customer": {
     "name": "Customers",
     "price": "Free",
-    "priceNote": "No subscription. Ever.",
+    "priceNote": "Find and book local help at no cost.",
     "cta": "Find help near you",
     "ctaHref": "/services",
     "features": [
@@ -21,18 +21,16 @@
     ]
   },
   "provider": {
-    "name": "Luminexa Pro",
-    "price": "$9.99",
-    "currency": "CAD",
-    "period": "month",
-    "priceNote": "30-day free trial — no card needed to start",
-    "cta": "Offer services",
+    "name": "Service providers",
+    "price": "Free",
+    "priceNote": "List your business and take bookings at no cost. No card needed.",
+    "cta": "List your business free",
     "ctaHref": "/register/business",
     "features": [
-      "Provider dashboard — Home, Schedule, Requests, Gig wall, Messages",
-      "Jobs, Analytics & books, Clients, My page, Services, Settings",
-      "Publish services with fixed, range, or quote pricing",
+      "Business listing in local search and Ottawa / Toronto city pages",
       "Shareable My page so clients book your open times",
+      "Provider dashboard — Home, Schedule, Requests, Gig wall, Messages",
+      "Publish services with fixed, range, or quote pricing",
       "Service area pins + travel radius (dual-radius matching)",
       "Jobs at the same time — crew size or chairs per slot",
       "Booking rules — auto-book, approve, or request access",
@@ -40,15 +38,24 @@
       "Requests — booking requests and quote inquiries",
       "In-app messages with photos; Report / Block",
       "Clients list with CSV import",
-      "Invoices + optional Stripe card pay",
-      "Analytics & job costing",
+      "Invoices — mark paid by cash or e-transfer",
+      "Basic analytics — jobs and earnings",
       "Referrals when a referred customer completes a job",
       "Gig wall — quote on nearby customer help pins"
     ]
   },
+  "pro": {
+    "name": "Luminexa Pro",
+    "priceNote": "Optional extras for businesses that want to grow.",
+    "features": [
+      "Card payments — customers pay invoices by card through Stripe",
+      "Advanced analytics — job costing, trends, and deeper business reports",
+      "Team seats — add staff logins to run the business together"
+    ]
+  },
   "fees": {
-    "title": "Card payments",
-    "body": "When a customer pays an invoice by card, Luminexa takes a 0.5% platform fee. Stripe’s card processing fee is separate. Cash and e-transfer mark-as-paid still work without that platform fee."
+    "title": "Card payments (Pro)",
+    "body": "When a customer pays an invoice by card, Luminexa takes a 0.5% platform fee. Stripe’s card processing fee is separate. Cash and e-transfer mark-as-paid are free on every plan, with no platform fee."
   },
   "faq": [
     {
@@ -56,16 +63,16 @@
       "a": "Yes. Finding providers, booking slots, messaging, and Gig wall posts are free for customers."
     },
     {
-      "q": "What do providers pay?",
-      "a": "Luminexa Pro is $9.99 CAD per month after the free trial. That unlocks the provider dashboard and business tools."
+      "q": "Is Luminexa free for service providers?",
+      "a": "Yes. Listing your business, publishing services, opening your calendar, taking bookings, messaging customers, and sending invoices are all free."
     },
     {
-      "q": "Is there a free trial?",
-      "a": "Yes. New eligible businesses get a 30-day Pro trial — no card required to start. Add a payment method before the trial ends to keep Pro."
+      "q": "What does Luminexa Pro add?",
+      "a": "Pro adds card payments through Stripe, advanced analytics, and team seats for staff. Everything else stays free."
     },
     {
       "q": "Do you take a cut of every job?",
-      "a": "There is no booking commission on cash or e-transfer. On card invoice payments only, Luminexa takes 0.5% plus Stripe’s own processing fee."
+      "a": "No. There is no booking commission. Only card invoice payments (a Pro feature) carry a 0.5% Luminexa fee plus Stripe’s own processing fee."
     },
     {
       "q": "Where does Luminexa work?",
