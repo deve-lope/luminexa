@@ -265,4 +265,8 @@ export const jobsAPI = {
   patchTask: (id, data) => api.patch(`/api/v1/tasks/${id}/`, data),
 };
 
+export const museAPI = {
+  submitConsent: (body) => api.post('/api/v1/muse/oauth/consent/', body),
+};
+
 export default api;

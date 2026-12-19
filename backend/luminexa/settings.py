@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     'accounts',
     'businesses',
     'jobs',
+    'oauth2_provider',
+    'muse_connector',
 ]
 
 MIDDLEWARE = [
@@ -124,6 +126,20 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'accounts.User'
+
+# OAuth 2.1 server for the Meta Muse connector (authorization code + PKCE only).
+OAUTH2_PROVIDER = {
+    'PKCE_REQUIRED': True,
+    'SCOPES': {
+        'read': 'Read your Luminexa schedule, booking requests, and services',
+    },
+    'DEFAULT_SCOPES': ['read'],
+    'ACCESS_TOKEN_EXPIRE_SECONDS': 60 * 60,
+    'REFRESH_TOKEN_EXPIRE_SECONDS': 60 * 60 * 24 * 30,
+    'ROTATE_REFRESH_TOKEN': True,
+    'AUTHORIZATION_CODE_EXPIRE_SECONDS': 60 * 5,
+    'ALLOWED_REDIRECT_URI_SCHEMES': ['https', 'http'] if DEBUG else ['https'],
+}
 
 REST_FRAMEWORK = {
     # Prefer HttpOnly cookie for the SPA; Authorization: Token still works for tests/API clients.

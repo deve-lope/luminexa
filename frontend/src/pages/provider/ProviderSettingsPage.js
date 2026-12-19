@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import BookingPolicySettings from '../../components/provider/BookingPolicySettings';
 import OrganizationTimezoneField from '../../components/provider/OrganizationTimezoneField';
+import MuseConnectCard from '../../components/provider/MuseConnectCard';
 import ProviderServiceAreaSettings from '../../components/provider/ProviderServiceAreaSettings';
 import FlexiQuickOpenSlots from '../../components/scheduling/FlexiQuickOpenSlots';
 import { useAuth } from '../../contexts/AuthContext';
@@ -190,6 +191,8 @@ export default function ProviderSettingsPage() {
           if (msg) setError(msg);
         }}
       />
+
+      <MuseConnectCard />
 
       <section className="lx-card">
         <h2 className="text-sm font-semibold uppercase text-slate-500">Availability mode</h2>
