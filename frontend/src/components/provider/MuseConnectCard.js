@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
+import { APP_URL } from '../../seo/site';
+
+// Must match the resource in /.well-known/oauth-protected-resource, which uses app.luminex-a.com.
+function connectorOrigin() {
+  return window.location.hostname.endsWith('luminex-a.com') ? APP_URL : window.location.origin;
+}
 
 export default function MuseConnectCard() {
   const [copied, setCopied] = useState(false);
-  const mcpUrl = `${window.location.origin}/mcp/`;
-  const prompt = `Connect my Luminexa business. Server: ${mcpUrl}`;
+  const mcpUrl = `${connectorOrigin()}/mcp/`;
+  const prompt = `Add a custom connector named Luminexa. Server URL: ${mcpUrl} (Streamable HTTP, sign in with OAuth).`;
 
   const copyPrompt = async () => {
     try {
@@ -27,6 +33,10 @@ export default function MuseConnectCard() {
         <li>Open Meta Muse and send the message below.</li>
         <li>When Luminexa opens, sign in and tap Allow.</li>
       </ol>
+      <p className="mt-2 text-xs text-slate-500">
+        You can also add it yourself in Muse under Connectors &rarr; Add custom connector, using the server URL
+        below. No client ID is needed.
+      </p>
       <div className="mt-3 flex flex-col gap-2 rounded-xl bg-slate-50 p-3 sm:flex-row sm:items-center">
         <code className="flex-1 break-all text-xs text-slate-800">{prompt}</code>
         <button

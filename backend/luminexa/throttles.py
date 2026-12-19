@@ -87,6 +87,10 @@ class MuseConsentThrottle(AlertingSimpleRateThrottle):
     scope = 'muse_consent'
 
 
+class MuseRegisterThrottle(AlertingSimpleRateThrottle):
+    scope = 'muse_register'
+
+
 class MuseMcpThrottle(AlertingSimpleRateThrottle):
     """Per-user throttle for /mcp/ so shared Meta cloud egress IPs don't throttle other providers."""
 

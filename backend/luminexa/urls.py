@@ -4,6 +4,7 @@ from django.http import HttpResponseRedirect
 from django.urls import include, path, re_path
 
 from luminexa.media_views import serve_media
+from muse_connector import registration as muse_registration
 from muse_connector import views as muse_views
 
 
@@ -19,6 +20,8 @@ urlpatterns = [
     path('api/v1/', include('businesses.urls')),
     path('api/v1/', include('jobs.urls')),
     # Meta Muse connector: OAuth 2.1 token/revoke endpoints, discovery, MCP server.
+    path('o/register/', muse_registration.MuseClientRegistrationView.as_view(), name='muse-register'),
+    path('o/register/<str:client_id>/', muse_registration.management_not_available),
     path('o/', include('oauth2_provider.urls', namespace='oauth2_provider')),
     path(
         '.well-known/oauth-protected-resource',

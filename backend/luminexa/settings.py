@@ -146,7 +146,17 @@ OAUTH2_PROVIDER = {
     'ROTATE_REFRESH_TOKEN': True,
     'AUTHORIZATION_CODE_EXPIRE_SECONDS': 60 * 5,
     'ALLOWED_REDIRECT_URI_SCHEMES': ['https', 'http'] if DEBUG else ['https'],
+    # Only muse_connector.registration.MuseClientRegistrationView is routed; the RFC 7592
+    # update endpoint skips permission checks and would let a client change its redirect URI.
+    'DCR_ENABLED': True,
+    'DCR_REGISTRATION_PERMISSION_CLASSES': ('muse_connector.registration.MuseRegistrationPermission',),
 }
+
+# Dynamic client registration only accepts these redirect URIs (Meta Muse's OAuth callback).
+MUSE_REDIRECT_URIS = config(
+    'MUSE_REDIRECT_URIS',
+    default='https://agent.meta.ai/api/hatch/oauth/callback',
+).split()
 
 REST_FRAMEWORK = {
     # Prefer HttpOnly cookie for the SPA; Authorization: Token still works for tests/API clients.
@@ -178,6 +188,8 @@ REST_FRAMEWORK = {
         'business_type_write': '10/hour',
         'muse_consent': '20/hour',
         'muse_mcp': '60/minute',
+        # Every Muse connect registers a client from Meta's shared egress IPs.
+        'muse_register': config('THROTTLE_MUSE_REGISTER', default='120/hour'),
     },
     # Nginx overwrites X-Forwarded-For with the visitor IP (Cloudflare connecting IP).
     'NUM_PROXIES': 1,

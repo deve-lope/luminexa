@@ -1,7 +1,8 @@
 """Meta Muse connector: OAuth discovery, consent, and the MCP endpoint.
 
 Flow:
-1. Muse reads /.well-known/oauth-protected-resource/mcp/ from the 401 challenge.
+1. Muse reads /.well-known/oauth-protected-resource/mcp/ from the 401 challenge and
+   registers itself at /o/register/ (see registration.py).
 2. Muse sends the provider to the Luminexa consent page (/connect/muse).
 3. The page calls MuseConsentAPIView, which issues a short-lived authorization code.
 4. Muse exchanges the code at /o/token/ (PKCE S256) and calls MuseMcpAPIView with a Bearer token.
@@ -72,10 +73,11 @@ def authorization_server_metadata(request):
             'authorization_endpoint': f'{base}/connect/muse',
             'token_endpoint': f'{base}/o/token/',
             'revocation_endpoint': f'{base}/o/revoke_token/',
+            'registration_endpoint': f'{base}/o/register/',
             'response_types_supported': ['code'],
             'grant_types_supported': ['authorization_code', 'refresh_token'],
             'code_challenge_methods_supported': ['S256'],
-            'token_endpoint_auth_methods_supported': ['client_secret_basic', 'client_secret_post'],
+            'token_endpoint_auth_methods_supported': ['none', 'client_secret_basic', 'client_secret_post'],
             'scopes_supported': [REQUIRED_SCOPE],
         }
     )
