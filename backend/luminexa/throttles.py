@@ -24,6 +24,28 @@ class AlertingSimpleRateThrottle(SimpleRateThrottle):
         return allowed
 
 
+class AnonBurstThrottle(AlertingSimpleRateThrottle):
+    scope = 'anon_burst'
+
+    def get_cache_key(self, request, view):
+        if request.user and request.user.is_authenticated:
+            return None
+        return super().get_cache_key(request, view)
+
+
+class AnonSustainedThrottle(AnonBurstThrottle):
+    scope = 'anon_sustained'
+
+
+class UserBurstThrottle(AlertingSimpleRateThrottle):
+    scope = 'user_burst'
+
+    def get_cache_key(self, request, view):
+        if not (request.user and request.user.is_authenticated):
+            return None
+        return self.cache_format % {'scope': self.scope, 'ident': f'user:{request.user.pk}'}
+
+
 class LoginThrottle(AlertingSimpleRateThrottle):
     scope = 'login'
 
@@ -52,5 +74,29 @@ class MapSearchThrottle(AlertingSimpleRateThrottle):
     scope = 'map_search'
 
 
+class GeocodeThrottle(AlertingSimpleRateThrottle):
+    """Postal/reverse lookups proxy to Nominatim, which bans abusive IPs."""
+    scope = 'geocode'
+
+
 class BusinessTypeWriteThrottle(AlertingSimpleRateThrottle):
     scope = 'business_type_write'
+
+
+class MuseConsentThrottle(AlertingSimpleRateThrottle):
+    scope = 'muse_consent'
+
+
+class MuseMcpThrottle(AlertingSimpleRateThrottle):
+    """Per-user throttle for /mcp/ so shared Meta cloud egress IPs don't throttle other providers."""
+
+    scope = 'muse_mcp'
+
+    def get_cache_key(self, request, view):
+        if request.user and request.user.is_authenticated:
+            ident = f'user:{request.user.pk}'
+        else:
+            ident = self.get_ident(request)
+            if ident is None:
+                return None
+        return self.cache_format % {'scope': self.scope, 'ident': ident}

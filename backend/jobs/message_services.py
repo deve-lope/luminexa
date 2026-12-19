@@ -2,8 +2,12 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
+from businesses.models import OrganizationMembership
+
 from .models import Booking, CustomerServiceInquiry, ServiceRequestMessage
 from .permissions import is_org_staff
+
+MAX_MESSAGE_LENGTH = 4000
 
 
 def _format_when(dt):
@@ -169,12 +173,33 @@ def _notify_new_message(message):
                 )
 
 
-def post_booking_message(*, booking, sender, body):
-    if not can_access_booking_messages(sender, booking):
-        raise PermissionDenied('You cannot message on this booking.')
+def _clean_message_body(body):
     text = (body or '').strip()
     if len(text) < 1:
         raise ValidationError({'body': 'Message cannot be empty.'})
+    if len(text) > MAX_MESSAGE_LENGTH:
+        raise ValidationError({'body': f'Keep messages under {MAX_MESSAGE_LENGTH} characters.'})
+    return text
+
+
+def _reject_blocked_customer(sender, org, customer_id):
+    if sender.id != customer_id:
+        return
+    blocked = OrganizationMembership.objects.filter(
+        organization=org,
+        user=sender,
+        role=OrganizationMembership.Role.CUSTOMER,
+        customer_status=OrganizationMembership.CustomerStatus.BLOCKED,
+    ).exists()
+    if blocked:
+        raise PermissionDenied('This business is not accepting messages from you.')
+
+
+def post_booking_message(*, booking, sender, body):
+    if not can_access_booking_messages(sender, booking):
+        raise PermissionDenied('You cannot message on this booking.')
+    _reject_blocked_customer(sender, booking.organization, booking.customer_id)
+    text = _clean_message_body(body)
     msg = ServiceRequestMessage.objects.create(booking=booking, sender=sender, body=text)
     _notify_new_message(msg)
     return msg
@@ -183,9 +208,8 @@ def post_booking_message(*, booking, sender, body):
 def post_inquiry_message(*, inquiry, sender, body):
     if not can_access_inquiry_messages(sender, inquiry):
         raise PermissionDenied('You cannot message on this request.')
-    text = (body or '').strip()
-    if len(text) < 1:
-        raise ValidationError({'body': 'Message cannot be empty.'})
+    _reject_blocked_customer(sender, inquiry.organization, inquiry.customer_id)
+    text = _clean_message_body(body)
     msg = ServiceRequestMessage.objects.create(inquiry=inquiry, sender=sender, body=text)
     _notify_new_message(msg)
     return msg

@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 from decouple import config
@@ -9,6 +10,7 @@ if not SECRET_KEY:
     raise ValueError('DJANGO_SECRET_KEY environment variable is required')
 
 DEBUG = config('DEBUG', default='True').lower() == 'true'
+TESTING = len(sys.argv) > 1 and sys.argv[1] == 'test'
 # Serve /media/ via Django (required when DEBUG=False, e.g. Docker prod-local).
 # Non-public paths require auth; see luminexa.media_views.PUBLIC_MEDIA_PREFIXES.
 SERVE_MEDIA = config('SERVE_MEDIA', default='True').lower() == 'true'
@@ -21,6 +23,11 @@ AUTH_TOKEN_COOKIE_SECURE = config(
     'AUTH_TOKEN_COOKIE_SECURE',
     default='false' if DEBUG else 'true',
 ).lower() == 'true'
+SESSION_COOKIE_SECURE = AUTH_TOKEN_COOKIE_SECURE
+CSRF_COOKIE_SECURE = AUTH_TOKEN_COOKIE_SECURE
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = 'Lax'
+CSRF_COOKIE_SAMESITE = 'Lax'
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -150,7 +157,16 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',
     ],
+    # Baseline limits for every view without its own throttle_classes (bot scraping / enumeration).
+    'DEFAULT_THROTTLE_CLASSES': [] if TESTING else [
+        'luminexa.throttles.AnonBurstThrottle',
+        'luminexa.throttles.AnonSustainedThrottle',
+        'luminexa.throttles.UserBurstThrottle',
+    ],
     'DEFAULT_THROTTLE_RATES': {
+        'anon_burst': config('THROTTLE_ANON_BURST', default='120/minute'),
+        'anon_sustained': config('THROTTLE_ANON_SUSTAINED', default='5000/day'),
+        'user_burst': config('THROTTLE_USER_BURST', default='600/minute'),
         'login': '20/minute',
         'register': '10/hour',
         'password_reset': '10/hour',
@@ -158,7 +174,10 @@ REST_FRAMEWORK = {
         'service_inquiry': '30/hour',
         'register_business': '5/hour',
         'map_search': '60/minute',
+        'geocode': '30/minute',
         'business_type_write': '10/hour',
+        'muse_consent': '20/hour',
+        'muse_mcp': '60/minute',
     },
     # Nginx overwrites X-Forwarded-For with the visitor IP (Cloudflare connecting IP).
     'NUM_PROXIES': 1,

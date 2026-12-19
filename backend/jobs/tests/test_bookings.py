@@ -63,6 +63,7 @@ class BookingLifecycleTests(TestCase):
             {
                 'slot_id': self.slot.id,
                 'customer_notes': 'Please call first',
+                'service_address': '123 Main St',
             },
             format='json',
             HTTP_HOST='localhost',

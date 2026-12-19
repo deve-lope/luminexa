@@ -117,6 +117,8 @@ class PublicServiceCalendarAPIView(APIView):
 
         if month < 1 or month > 12:
             return Response({'detail': 'Month must be 1–12.'}, status=status.HTTP_400_BAD_REQUEST)
+        if year < 2000 or year > 2100:
+            return Response({'detail': 'Year must be 2000–2100.'}, status=status.HTTP_400_BAD_REQUEST)
 
         _, last_day = calendar.monthrange(year, month)
         range_start = timezone.make_aware(datetime.combine(date(year, month, 1), time.min))

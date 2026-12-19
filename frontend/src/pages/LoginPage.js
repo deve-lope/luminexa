@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import AuthFormShell from '../components/auth/AuthFormShell';
 import PasswordInput from '../components/ui/PasswordInput';
 import { useAuth } from '../contexts/AuthContext';
-import { applyPostLoginNavigation } from '../utils/postLoginRoute';
+import { applyPostLoginNavigation, isSafeInternalPath } from '../utils/postLoginRoute';
 import parseApiError from '../utils/parseApiError';
 import { userAPI } from '../utils/api';
 import SeoHead from '../components/SeoHead';
@@ -18,7 +18,8 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
-  const nextPath = searchParams.get('next');
+  const rawNext = searchParams.get('next');
+  const nextPath = isSafeInternalPath(rawNext) ? rawNext : null;
 
   const initialEmail = location.state?.email || '';
   const initialStep =

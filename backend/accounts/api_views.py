@@ -150,12 +150,9 @@ class LoginOtpVerifyAPIView(APIView):
         if not user or not user.is_active:
             record_failed_login(request)
             raise ValidationError({'detail': 'Invalid or expired code.'})
-        if user_uses_password_login(user):
-            record_failed_login(request)
-            raise ValidationError(
-                {'detail': 'This account uses a password. Sign in with your password instead.'}
-            )
-        if not verify_login_code(email, code):
+        # Same message for password accounts so the response can't be used to
+        # find which emails belong to businesses.
+        if user_uses_password_login(user) or not verify_login_code(email, code):
             record_failed_login(request)
             raise ValidationError({'detail': 'Invalid or expired code.'})
         if not user.email_verified:

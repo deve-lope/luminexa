@@ -102,7 +102,7 @@ class OrganizationSerializer(serializers.ModelSerializer):
             'business_type_ids',
             'created_at', 'updated_at',
         )
-        read_only_fields = ('id', 'public_ref', 'created_at', 'updated_at')
+        read_only_fields = ('id', 'public_ref', 'slug', 'is_active', 'created_at', 'updated_at')
 
     def validate_cancel_cutoff_hours(self, value):
         if value is None:
@@ -192,8 +192,8 @@ class CustomerNotificationSerializer(serializers.ModelSerializer):
 class CustomerServiceInquiryCreateSerializer(serializers.Serializer):
     service_id = serializers.IntegerField(required=False, allow_null=True)
     service_label = serializers.CharField(max_length=200, required=False, allow_blank=True, default='')
-    message = serializers.CharField(required=False, allow_blank=True, default='')
-    service_address = serializers.CharField(required=False, allow_blank=True, default='')
+    message = serializers.CharField(max_length=4000, required=False, allow_blank=True, default='')
+    service_address = serializers.CharField(max_length=500, required=False, allow_blank=True, default='')
     preferred_date = serializers.DateField(required=False, allow_null=True)
 
     def validate_message(self, value):
@@ -654,6 +654,10 @@ class BookingSerializer(serializers.ModelSerializer):
             'status_events', 'created_at', 'updated_at',
         )
         extra_kwargs = {
+            'customer_notes': {'max_length': 4000},
+            'service_address': {'max_length': 500},
+        }
+        extra_kwargs = {
             'organization': {'required': False},
             'service': {'required': False},
             'start_at': {'required': False},
@@ -781,14 +785,14 @@ class BatchBookingItemSerializer(serializers.Serializer):
         required=False,
         allow_null=True,
     )
-    customer_notes = serializers.CharField(required=False, allow_blank=True, default='')
-    service_address = serializers.CharField(required=False, allow_blank=True, default='')
+    customer_notes = serializers.CharField(max_length=4000, required=False, allow_blank=True, default='')
+    service_address = serializers.CharField(max_length=500, required=False, allow_blank=True, default='')
 
 
 class BatchBookingSerializer(serializers.Serializer):
     bookings = BatchBookingItemSerializer(many=True, min_length=1, max_length=10)
-    customer_notes = serializers.CharField(required=False, allow_blank=True, default='')
-    service_address = serializers.CharField(required=False, allow_blank=True, default='')
+    customer_notes = serializers.CharField(max_length=4000, required=False, allow_blank=True, default='')
+    service_address = serializers.CharField(max_length=500, required=False, allow_blank=True, default='')
 
     def validate_bookings(self, items):
         if len(items) < 1:
@@ -812,8 +816,8 @@ class ProviderBookSerializer(serializers.Serializer):
     )
     start_at = serializers.DateTimeField(required=False)
     end_at = serializers.DateTimeField(required=False)
-    customer_notes = serializers.CharField(required=False, allow_blank=True, default='')
-    service_address = serializers.CharField(required=False, allow_blank=True, default='')
+    customer_notes = serializers.CharField(max_length=4000, required=False, allow_blank=True, default='')
+    service_address = serializers.CharField(max_length=500, required=False, allow_blank=True, default='')
 
     def validate(self, attrs):
         slot = attrs.get('slot_id')

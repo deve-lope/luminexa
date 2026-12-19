@@ -26,6 +26,7 @@ from rest_framework.views import APIView
 
 from accounts.authentication import CookieTokenAuthentication
 from businesses.models import OrganizationMembership
+from luminexa.throttles import MuseConsentThrottle, MuseMcpThrottle
 
 from . import tools
 
@@ -35,6 +36,7 @@ PROTOCOL_VERSION = '2025-06-18'
 SERVER_INFO = {'name': 'Luminexa', 'version': '1.0.0'}
 REQUIRED_SCOPE = 'read'
 AUTH_CODE_TTL = timedelta(minutes=5)
+MAX_BATCH_SIZE = 10
 
 
 def _base_url():
@@ -100,6 +102,7 @@ class MuseConsentAPIView(APIView):
 
     authentication_classes = [CookieTokenAuthentication]
     permission_classes = [IsAuthenticated]
+    throttle_classes = [MuseConsentThrottle]
 
     def post(self, request):
         data = request.data
@@ -175,6 +178,7 @@ class MuseMcpAPIView(APIView):
 
     authentication_classes = [OAuth2Authentication]
     permission_classes = [IsAuthenticated]
+    throttle_classes = [MuseMcpThrottle]
 
     def get_authenticate_header(self, request):
         return f'Bearer resource_metadata="{_resource_metadata_url()}"'
@@ -193,6 +197,11 @@ class MuseMcpAPIView(APIView):
 
         payload = request.data
         if isinstance(payload, list):
+            if not payload or len(payload) > MAX_BATCH_SIZE:
+                return Response(
+                    _rpc_error(None, -32600, f'Batch must contain 1 to {MAX_BATCH_SIZE} requests.'),
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
             replies = [r for r in (self._handle(request, m) for m in payload) if r is not None]
             if not replies:
                 return Response(status=status.HTTP_202_ACCEPTED)

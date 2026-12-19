@@ -332,6 +332,19 @@ class MuseConnectorTests(TestCase):
         response = self.api.get('/mcp/', HTTP_AUTHORIZATION=f'Bearer {token}')
         self.assertEqual(response.status_code, 405)
 
+    def test_oversized_or_empty_batch_is_rejected(self):
+        token = self._get_access_token()
+        empty = self.api.post(
+            '/mcp/', json.dumps([]), content_type='application/json', HTTP_AUTHORIZATION=f'Bearer {token}'
+        )
+        self.assertEqual(empty.status_code, 400)
+
+        too_big = [{'jsonrpc': '2.0', 'id': i, 'method': 'ping'} for i in range(11)]
+        over = self.api.post(
+            '/mcp/', json.dumps(too_big), content_type='application/json', HTTP_AUTHORIZATION=f'Bearer {token}'
+        )
+        self.assertEqual(over.status_code, 400)
+
 
 class CreateMuseClientCommandTests(TestCase):
     def test_rejects_plain_http_redirect(self):

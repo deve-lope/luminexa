@@ -6,14 +6,15 @@ import ServiceLocationInput, {
 } from '../../components/customer/ServiceLocationInput';
 import { useAuth } from '../../contexts/AuthContext';
 import { userAPI } from '../../utils/api';
-import { applyPostLoginNavigation } from '../../utils/postLoginRoute';
+import { applyPostLoginNavigation, isSafeInternalPath } from '../../utils/postLoginRoute';
 import { needsOnboarding } from '../../utils/profileSetup';
 
 export default function CustomerSetupPage() {
   const { user, memberships, setUserFromProfile, loading } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const nextPath = searchParams.get('next');
+  const rawNext = searchParams.get('next');
+  const nextPath = isSafeInternalPath(rawNext) ? rawNext : null;
 
   const [fullName, setFullName] = useState(() => user?.full_name || '');
   const [phone, setPhone] = useState(() => user?.phone || '');

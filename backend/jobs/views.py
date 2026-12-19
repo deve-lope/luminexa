@@ -101,11 +101,14 @@ class OrganizationViewSet(viewsets.ModelViewSet):
     lookup_field = 'slug'
 
     def get_throttles(self):
-        from luminexa.throttles import ServiceInquiryThrottle
+        from luminexa.throttles import RegisterBusinessThrottle, ServiceInquiryThrottle
 
-        if getattr(self, 'action', None) == 'service_inquiry':
+        action = getattr(self, 'action', None)
+        if action == 'service_inquiry':
             return [ServiceInquiryThrottle()]
-        return []
+        if action == 'create':
+            return [RegisterBusinessThrottle()]
+        return super().get_throttles()
 
     def get_permissions(self):
         from rest_framework.permissions import IsAuthenticated
@@ -130,7 +133,9 @@ class OrganizationViewSet(viewsets.ModelViewSet):
         return super().get_object()
 
     def perform_create(self, serializer):
-        org = serializer.save()
+        from businesses.utils import unique_organization_slug
+
+        org = serializer.save(slug=unique_organization_slug(serializer.validated_data.get('name', '')))
         OrganizationMembership.objects.create(
             organization=org,
             user=self.request.user,
@@ -350,6 +355,8 @@ class OrganizationViewSet(viewsets.ModelViewSet):
             if org.booking_policy == Organization.BookingPolicy.CLIENTS_ONLY:
                 raise PermissionDenied('Request access to this business before sending a service request.')
             membership = ensure_customer_membership(org, request.user)
+        if membership.customer_status == OrganizationMembership.CustomerStatus.BLOCKED:
+            raise PermissionDenied('This business is not accepting requests from you.')
         if (
             org.booking_policy == Organization.BookingPolicy.CLIENTS_ONLY
             and membership.customer_status != OrganizationMembership.CustomerStatus.APPROVED
@@ -588,6 +595,20 @@ class OrganizationViewSet(viewsets.ModelViewSet):
         return Response(data)
 
 
+def _reject_organization_change(serializer):
+    new_org = serializer.validated_data.get('organization')
+    if new_org is not None and new_org.pk != serializer.instance.organization_id:
+        raise PermissionDenied('Records cannot be moved to another business.')
+
+
+def _hide_drafts_from_customers(qs, user):
+    staff_org_ids = OrganizationMembership.objects.filter(
+        user=user,
+        role__in=(OrganizationMembership.Role.OWNER, OrganizationMembership.Role.STAFF),
+    ).values('organization_id')
+    return qs.filter(Q(is_active=True) | Q(organization_id__in=staff_org_ids))
+
+
 class ServiceCategoryViewSet(viewsets.ModelViewSet):
     serializer_class = ServiceCategorySerializer
 
@@ -599,6 +620,7 @@ class ServiceCategoryViewSet(viewsets.ModelViewSet):
         qs = ServiceCategory.objects.select_related('organization').filter(
             organization__memberships__user=self.request.user,
         )
+        qs = _hide_drafts_from_customers(qs, self.request.user)
         slug = self.request.query_params.get('organization')
         if slug:
             qs = qs.filter(organization__slug=slug)
@@ -613,6 +635,7 @@ class ServiceCategoryViewSet(viewsets.ModelViewSet):
     def perform_update(self, serializer):
         if not is_org_staff(self.request.user, serializer.instance.organization):
             raise PermissionDenied('Only owners and staff can update categories.')
+        _reject_organization_change(serializer)
         serializer.save()
 
     def perform_destroy(self, instance):
@@ -632,6 +655,7 @@ class ServiceViewSet(viewsets.ModelViewSet):
         qs = Service.objects.select_related('organization', 'category').filter(
             organization__memberships__user=self.request.user,
         )
+        qs = _hide_drafts_from_customers(qs, self.request.user)
         slug = self.request.query_params.get('organization')
         if slug:
             qs = qs.filter(organization__slug=slug)
@@ -646,6 +670,7 @@ class ServiceViewSet(viewsets.ModelViewSet):
     def perform_update(self, serializer):
         if not is_org_staff(self.request.user, serializer.instance.organization):
             raise PermissionDenied('Only owners and staff can update services.')
+        _reject_organization_change(serializer)
         serializer.save()
 
     def perform_destroy(self, instance):
@@ -824,7 +849,7 @@ class BookingViewSet(viewsets.ModelViewSet):
 
         if self.action in ('create', 'batch'):
             return [BookingCreateThrottle()]
-        return []
+        return super().get_throttles()
 
     def get_serializer_class(self):
         if self.action == 'retrieve':
@@ -865,6 +890,15 @@ class BookingViewSet(viewsets.ModelViewSet):
         org = data['organization']
         if not is_org_staff(request.user, org):
             raise PermissionDenied('Only staff can book on behalf of customers.')
+        # Only existing customers of this business; otherwise any user id could be
+        # attached (and their email/phone exposed) by guessing ids.
+        is_customer = OrganizationMembership.objects.filter(
+            organization=org,
+            user=data['customer'],
+            role=OrganizationMembership.Role.CUSTOMER,
+        ).exclude(customer_status=OrganizationMembership.CustomerStatus.BLOCKED).exists()
+        if not is_customer:
+            raise ValidationError({'customer': 'Choose one of your customers.'})
         booking = provider_book_customer(
             org=org,
             service=data['service'],
@@ -958,6 +992,12 @@ class BookingViewSet(viewsets.ModelViewSet):
         if new_status == Booking.Status.CANCELLED and booking.status == Booking.Status.REQUESTED:
             decline_booking_request(booking)
             return
+        # Other status changes, rescheduling and reassignment go through the
+        # dedicated actions, which enforce slots, policies and history.
+        staff_allowed = {'customer_notes', 'service_address'}
+        extra = set(serializer.validated_data) - staff_allowed
+        if extra:
+            raise PermissionDenied(f'Staff cannot update: {", ".join(sorted(extra))}')
         serializer.save()
 
     @action(detail=True, methods=['post'])
@@ -1526,6 +1566,7 @@ class TaskViewSet(viewsets.ModelViewSet):
     def perform_update(self, serializer):
         if not is_org_staff(self.request.user, serializer.instance.organization):
             raise PermissionDenied('Only owners and staff can update tasks.')
+        _reject_organization_change(serializer)
         serializer.save()
 
     def perform_destroy(self, instance):

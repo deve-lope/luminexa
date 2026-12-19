@@ -44,7 +44,7 @@ class BookingPolicyTests(TestCase):
         self.client.force_authenticate(user=self.customer)
         res = self.client.post(
             '/api/v1/bookings/',
-            {'slot_id': slot.id},
+            {'slot_id': slot.id, 'service_address': '123 Main St'},
             format='json',
             HTTP_HOST='localhost',
         )

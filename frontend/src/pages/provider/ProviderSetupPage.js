@@ -8,7 +8,7 @@ import ServiceLocationInput, {
 } from '../../components/customer/ServiceLocationInput';
 import { useAuth } from '../../contexts/AuthContext';
 import { businessesAPI, orgProfileAPI, userAPI } from '../../utils/api';
-import { applyPostLoginNavigation, isProviderMember } from '../../utils/postLoginRoute';
+import { applyPostLoginNavigation, isProviderMember, isSafeInternalPath } from '../../utils/postLoginRoute';
 import {
   hasSkippedProviderOptionalSetup,
   markProviderOptionalSetupSkipped,
@@ -21,7 +21,8 @@ export default function ProviderSetupPage() {
   const { user, memberships, setUserFromProfile } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const nextPath = searchParams.get('next');
+  const rawNext = searchParams.get('next');
+  const nextPath = isSafeInternalPath(rawNext) ? rawNext : null;
   const stepParam = searchParams.get('step');
 
   const membership = (memberships || []).find((m) => m.organization_slug === orgSlug);

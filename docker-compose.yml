@@ -31,6 +31,8 @@ services:
       SQLITE_DB_PATH: /app/data/db.sqlite3
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/0
+      # Shared cache so rate limits and security alerts count across all workers.
+      CACHE_URL: redis://redis:6379/1
       PUBLIC_APP_URL: http://localhost:3000
     depends_on:
       - redis
@@ -53,6 +55,8 @@ services:
       SQLITE_DB_PATH: /app/data/db.sqlite3
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/0
+      # Shared cache so rate limits and security alerts count across all workers.
+      CACHE_URL: redis://redis:6379/1
     depends_on:
       - redis
       - web
@@ -74,6 +78,8 @@ services:
       SQLITE_DB_PATH: /app/data/db.sqlite3
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/0
+      # Shared cache so rate limits and security alerts count across all workers.
+      CACHE_URL: redis://redis:6379/1
     depends_on:
       - redis
       - web

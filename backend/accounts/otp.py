@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import timedelta
 
 from django.contrib.auth.hashers import check_password, make_password
+from django.db.models import F
 from django.utils import timezone
 
 from businesses.models import OrganizationMembership
@@ -66,12 +67,15 @@ def verify_login_code(email: str, code: str) -> bool:
     )
     if not entry:
         return False
-    if entry.attempt_count >= OTP_MAX_ATTEMPTS:
+    # Claim the attempt in the database so parallel guesses can't exceed the limit.
+    claimed = LoginCode.objects.filter(
+        pk=entry.pk,
+        consumed_at__isnull=True,
+        attempt_count__lt=OTP_MAX_ATTEMPTS,
+    ).update(attempt_count=F('attempt_count') + 1)
+    if not claimed:
         return False
-    entry.attempt_count += 1
     if not check_password(code, entry.code_hash):
-        entry.save(update_fields=['attempt_count'])
         return False
-    entry.consumed_at = now
-    entry.save(update_fields=['attempt_count', 'consumed_at'])
-    return True
+    consumed = LoginCode.objects.filter(pk=entry.pk, consumed_at__isnull=True).update(consumed_at=now)
+    return consumed == 1

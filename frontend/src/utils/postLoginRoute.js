@@ -9,6 +9,17 @@ export function isProviderMember(memberships) {
   return memberships.some((m) => m.role === 'owner' || m.role === 'staff');
 }
 
+/** True only for same-origin app paths (blocks //host, /\host, and control-character tricks). */
+export function isSafeInternalPath(path) {
+  if (typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//')) return false;
+  if (/[\\\u0000-\u001f\u007f]/.test(path)) return false;
+  try {
+    return new URL(path, window.location.origin).origin === window.location.origin;
+  } catch {
+    return false;
+  }
+}
+
 export function getPostLoginRoute(user, memberships) {
   if (user?.can_access_django_admin) return getDjangoAdminUrl();
   const onboarding = getOnboardingPath(user, memberships);
@@ -18,11 +29,12 @@ export function getPostLoginRoute(user, memberships) {
 }
 
 /** After login/register, prefer `next` when it is a customer booking or browse path. */
-export function resolvePathAfterAuth(nextPath, user, memberships) {
+export function resolvePathAfterAuth(rawNextPath, user, memberships) {
+  const nextPath = isSafeInternalPath(rawNextPath) ? rawNextPath : null;
   if (needsOnboarding(user)) {
     return getOnboardingPath(user, memberships, nextPath) || getPostLoginRoute(user, memberships);
   }
-  if (!nextPath || !nextPath.startsWith('/')) {
+  if (!nextPath) {
     return getPostLoginRoute(user, memberships);
   }
   if (nextPath.includes('/setup')) {

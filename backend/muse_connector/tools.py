@@ -14,6 +14,7 @@ from businesses.models import OrganizationMembership
 from jobs.models import Booking, CustomerServiceInquiry, Service
 
 MAX_TEXT = 300
+MAX_RESULTS = 100
 OPEN_BOOKING_STATUSES = [
     Booking.Status.CONFIRMED,
     Booking.Status.IN_PROGRESS,
@@ -84,7 +85,7 @@ def get_today_schedule(user, arguments):
                 status__in=OPEN_BOOKING_STATUSES,
             )
             .select_related('service', 'customer')
-            .order_by('start_at')
+            .order_by('start_at')[:MAX_RESULTS]
         )
         results.extend(_booking_row(b, org, tz) for b in bookings)
     return {'bookings': results}
@@ -99,7 +100,7 @@ def list_pending_requests(user, arguments):
         requests_qs = (
             Booking.objects.filter(organization=org, status=Booking.Status.REQUESTED)
             .select_related('service', 'customer')
-            .order_by('start_at')
+            .order_by('start_at')[:MAX_RESULTS]
         )
         for b in requests_qs:
             booking_requests.append(
@@ -120,7 +121,7 @@ def list_pending_requests(user, arguments):
                 dismissed_at__isnull=True,
             )
             .select_related('customer')
-            .order_by('-created_at')
+            .order_by('-created_at')[:MAX_RESULTS]
         )
         for i in inquiry_qs:
             inquiries.append(
@@ -141,7 +142,7 @@ def list_services(user, arguments):
     orgs = _business_orgs(user, arguments.get('organization_slug'))
     services = []
     for org in orgs:
-        for s in Service.objects.filter(organization=org, is_active=True).order_by('sort_order', 'name'):
+        for s in Service.objects.filter(organization=org, is_active=True).order_by('sort_order', 'name')[:MAX_RESULTS]:
             services.append(
                 {
                     'business': org.name,
