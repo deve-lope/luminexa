@@ -33,7 +33,6 @@ services:
       CELERY_RESULT_BACKEND: redis://redis:6379/0
       # Shared cache so rate limits and security alerts count across all workers.
       CACHE_URL: redis://redis:6379/1
-      PUBLIC_APP_URL: http://localhost:3000
     depends_on:
       - redis
       - mailpit
