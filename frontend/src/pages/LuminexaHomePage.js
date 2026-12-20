@@ -151,14 +151,14 @@ function SiteHeader({ appBackTo = null }) {
               >
                 Pricing
               </Link>
-              <Link
-                to="/alternatives"
+              <a
+                href="/alternatives/"
                 className={`hidden min-h-[44px] items-center px-3 text-sm font-medium transition md:inline-flex ${
                   solid ? 'text-slate-700 hover:text-teal-700' : 'text-white/90 hover:text-white'
                 }`}
               >
                 Compare
-              </Link>
+              </a>
               <Link to="/login" className={navLinkClass}>
                 Sign in
               </Link>
@@ -579,9 +579,9 @@ function HomePricing({ findPath = '/services' }) {
         <PricingPlans findPath={findPath} showHeading showFees={false} />
         <p className="mt-6 text-center text-sm text-slate-600">
           Switching from Jobber, Housecall Pro, Square Appointments, or Odoo?{' '}
-          <Link to="/alternatives" className="font-semibold text-teal-700 hover:underline">
+          <a href="/alternatives/" className="font-semibold text-teal-700 hover:underline">
             See how Luminexa compares
-          </Link>
+          </a>
         </p>
       </div>
     </section>
@@ -610,9 +610,9 @@ function SiteFooter({ findPath = '/services', inApp = false }) {
               <Link to="/pricing" className="hover:text-teal-700">
                 Pricing
               </Link>
-              <Link to="/alternatives" className="hover:text-teal-700">
+              <a href="/alternatives/" className="hover:text-teal-700">
                 Compare
-              </Link>
+              </a>
               <Link to="/register/business" className="hover:text-teal-700">
                 Offer services
               </Link>
