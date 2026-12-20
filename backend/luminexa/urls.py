@@ -7,6 +7,8 @@ from two_factor.urls import urlpatterns as tf_urls
 from accounts.admin_login import AdminLoginView
 from jobs.gig_seo_views import PublicGigHTMLView, SitemapXmlView
 from luminexa.media_views import serve_media
+from muse_connector import registration as muse_registration
+from muse_connector import views as muse_views
 
 
 def api_root_redirect(request):
@@ -35,6 +37,27 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     path('api/v1/', include('businesses.urls')),
     path('api/v1/', include('jobs.urls')),
+    # Meta Muse connector: OAuth 2.1 token/revoke/DCR endpoints, discovery, MCP server.
+    path('o/register/', muse_registration.MuseClientRegistrationView.as_view(), name='muse-register'),
+    path('o/register/<str:client_id>/', muse_registration.management_not_available),
+    path('o/', include('oauth2_provider.urls', namespace='oauth2_provider')),
+    path(
+        '.well-known/oauth-protected-resource',
+        muse_views.protected_resource_metadata,
+        name='muse-protected-resource',
+    ),
+    path(
+        '.well-known/oauth-protected-resource/mcp/',
+        muse_views.protected_resource_metadata,
+        name='muse-protected-resource-mcp',
+    ),
+    path(
+        '.well-known/oauth-authorization-server',
+        muse_views.authorization_server_metadata,
+        name='muse-authorization-server',
+    ),
+    path('mcp/', muse_views.MuseMcpAPIView.as_view(), name='muse-mcp'),
+    path('api/v1/muse/oauth/consent/', muse_views.MuseConsentAPIView.as_view(), name='muse-consent'),
 ]
 
 if settings.DEBUG or settings.SERVE_MEDIA:

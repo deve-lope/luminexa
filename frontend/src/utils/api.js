@@ -585,4 +585,8 @@ export const jobsAPI = {
   getPublicSnowStop: (token) => api.get(`/api/v1/public/snow-stops/${token}/`),
 };
 
+export const museAPI = {
+  submitConsent: (body) => api.post('/api/v1/muse/oauth/consent/', body),
+};
+
 export default api;

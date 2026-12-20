@@ -4,7 +4,7 @@ from django.db.models import Prefetch, Q
 from django.utils import timezone
 from django.utils.text import slugify
 from rest_framework import status
-from rest_framework.decorators import api_view, permission_classes, throttle_classes
+from rest_framework.decorators import api_view, permission_classes, throttle_classes, throttle_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
@@ -17,7 +17,7 @@ from jobs.models import AvailabilitySlot, Booking, Service
 from jobs.ratings import aggregate_organization_ratings
 from jobs.serializers import BookingSerializer, PublicServiceReadSerializer
 from jobs.tax_rates import currency_for_organization
-from luminexa.throttles import BusinessTypeWriteThrottle, MapSearchThrottle
+from luminexa.throttles import BusinessTypeWriteThrottle, GeocodeThrottle, MapSearchThrottle
 
 from .models import BusinessType, Organization, OrganizationMembership
 from .geocode import lookup_postal_location, resolve_coordinates, reverse_geocode, search_locations
@@ -105,6 +105,7 @@ def location_options_api(request):
 
 @api_view(['GET'])
 @permission_classes([AllowAny])
+@throttle_classes([GeocodeThrottle])
 def postal_lookup_api(request):
     postal = (
         request.query_params.get('postal')
@@ -134,6 +135,7 @@ def postal_lookup_api(request):
 
 @api_view(['GET'])
 @permission_classes([AllowAny])
+@throttle_classes([GeocodeThrottle])
 def reverse_geocode_api(request):
     try:
         lat = float(request.query_params.get('lat'))

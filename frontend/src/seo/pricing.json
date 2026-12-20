@@ -1,70 +1,137 @@
 {
-  "title": "Pricing | Luminexa",
-  "description": "Customers use Luminexa free. Providers run the business on Luminexa Pro for $9.99 CAD / month after a free trial. See every feature included.",
-  "h1": "Simple pricing",
-  "lead": "Customers book for free. Businesses run schedule, bookings, and invoices on Luminexa Pro.",
-  "customer": {
-    "name": "Customers",
-    "price": "Free",
-    "priceNote": "No subscription. Ever.",
-    "cta": "Find help near you",
-    "ctaHref": "/services",
-    "features": [
-      "Search nearby providers by address and miles",
-      "See prices, ranges, or request a quote",
-      "Book real open time slots",
-      "Message providers about the job",
-      "Track bookings, status, and invoices",
-      "Post help requests on Gig wall",
-      "Install the Android or iOS app from Google Play or the App Store"
-    ]
-  },
-  "provider": {
-    "name": "Luminexa Pro",
-    "price": "$9.99",
-    "currency": "CAD",
-    "period": "month",
-    "priceNote": "30-day free trial — no card needed to start",
-    "cta": "Offer services",
+  "title": "Pricing for service providers | Luminexa",
+  "description": "List your business on Luminexa, open your calendar, and take bookings with no monthly fee and no booking commission. Luminexa Pro adds card payments, advanced analytics, and team seats.",
+  "kicker": "For service providers",
+  "h1": "Everything you need to get booked and run your business.",
+  "lead": "List your services, open your calendar, and take bookings from local customers. No monthly fee, no commission. Add Pro when you want more.",
+  "trust": ["No card needed", "No booking commission", "Set up in minutes"],
+  "starter": {
+    "name": "Starter",
+    "badge": "Start here",
+    "price": "$0",
+    "period": "/ month",
+    "priceNote": "No card needed. No contracts.",
+    "cta": "Create your business page",
     "ctaHref": "/register/business",
     "features": [
-      "Provider dashboard — Home, Schedule, Requests, Gig wall, Messages",
-      "Jobs, Analytics & books, Clients, My page, Services, Settings",
-      "Publish services with fixed, range, or quote pricing",
-      "Shareable My page so clients book your open times",
-      "Service area pins + travel radius (dual-radius matching)",
-      "Jobs at the same time — crew size or chairs per slot",
-      "Booking rules — auto-book, approve, or request access",
-      "Schedule & availability — weekly hours or flexi dates",
-      "Requests — booking requests and quote inquiries",
-      "In-app messages with photos; Report / Block",
-      "Clients list with CSV import",
-      "Invoices + optional Stripe card pay",
-      "Analytics & job costing",
-      "Referrals when a referred customer completes a job",
-      "Gig wall — quote on nearby customer help pins"
+      "Business listing in local search",
+      "Shareable booking page for your clients",
+      "Unlimited services with fixed, range, or quote pricing",
+      "Weekly hours or flexible availability",
+      "Booking requests, approvals, or instant booking",
+      "In-app messages with photos",
+      "Invoices paid by cash or e-transfer",
+      "Basic analytics for jobs and earnings"
     ]
   },
+  "pro": {
+    "name": "Pro",
+    "badge": "For growing teams",
+    "price": "Upgrade anytime",
+    "priceNote": "Optional extras on top of Starter.",
+    "cta": "Start with Starter",
+    "ctaHref": "/register/business",
+    "footnote": "Add Pro later. Your listing, clients, and bookings carry over.",
+    "features": [
+      "Everything in Starter",
+      "Card payments through Stripe",
+      "Advanced analytics: job costing, trends, and reports",
+      "Team seats: staff logins to run the business together"
+    ]
+  },
+  "featureGroups": [
+    {
+      "icon": "search",
+      "title": "Get found",
+      "items": [
+        "Listing in local search and Ottawa / Toronto city pages",
+        "Service area pins and travel radius",
+        "Quote on nearby customer requests from the Gig wall",
+        "Referral rewards when referred customers complete a job"
+      ]
+    },
+    {
+      "icon": "calendar",
+      "title": "Bookings & schedule",
+      "items": [
+        "Weekly hours or flexible dates",
+        "Auto-book, approve, or clients-only booking rules",
+        "Crew size or chairs per time slot",
+        "Requests inbox for bookings and quotes"
+      ]
+    },
+    {
+      "icon": "chat",
+      "title": "Clients & messages",
+      "items": [
+        "Clients list with CSV import",
+        "In-app messages with photos",
+        "Report and block tools",
+        "Booking history for every client"
+      ]
+    },
+    {
+      "icon": "wallet",
+      "title": "Get paid & track",
+      "items": [
+        "Send invoices and mark them paid",
+        "Cash and e-transfer with no platform fee",
+        "Jobs and earnings dashboard",
+        "iOS and Android apps"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create your page",
+      "body": "Add your business name, service area, and the services you offer."
+    },
+    {
+      "title": "Open your calendar",
+      "body": "Set your hours or open dates so customers can pick a real time."
+    },
+    {
+      "title": "Get booked",
+      "body": "Accept requests, message clients, and send invoices from one place."
+    }
+  ],
   "fees": {
-    "title": "Card payments",
-    "body": "When a customer pays an invoice by card, Luminexa takes a 0.5% platform fee. Stripe’s card processing fee is separate. Cash and e-transfer mark-as-paid still work without that platform fee."
+    "headline": "0%",
+    "title": "Booking commission",
+    "body": "Keep what you earn. Cash and e-transfer payments carry no platform fee. Card payments (Pro) carry a 0.5% Luminexa fee plus Stripe’s processing fee."
+  },
+  "customerNote": {
+    "title": "Looking to book a service?",
+    "body": "Customers always search, book, and message providers at no cost.",
+    "cta": "Find help near you",
+    "ctaHref": "/services"
+  },
+  "finalCta": {
+    "title": "Ready to get booked?",
+    "body": "Create your business page in a few minutes. No card needed.",
+    "cta": "List your business",
+    "ctaHref": "/register/business"
   },
   "faq": [
     {
-      "q": "Is Luminexa free for customers?",
-      "a": "Yes. Finding providers, booking slots, messaging, and Gig wall posts are free for customers."
-    },
-    {
-      "q": "What do providers pay?",
-      "a": "Luminexa Pro is $9.99 CAD per month after the free trial. That unlocks the provider dashboard and business tools."
-    },
-    {
-      "q": "Is there a free trial?",
-      "a": "Yes. New eligible businesses get a 30-day Pro trial — no card required to start. Add a payment method before the trial ends to keep Pro."
+      "q": "Is there a monthly fee for service providers?",
+      "a": "No. Listing your business, publishing services, opening your calendar, taking bookings, messaging customers, and sending invoices have no monthly fee."
     },
     {
       "q": "Do you take a cut of every job?",
-      "a": "There is no booking commission on cash or e-transfer. On card invoice payments only, Luminexa takes 0.5% plus Stripe’s own processing fee."
+      "a": "No. There is no booking commission. Only card invoice payments (a Pro feature) carry a 0.5% Luminexa fee plus Stripe’s own processing fee."
+    },
+    {
+      "q": "What does Luminexa Pro add?",
+      "a": "Pro adds card payments through Stripe, advanced analytics, and team seats for staff. Everything in Starter stays included."
+    },
+    {
+      "q": "Do customers pay to book?",
+      "a": "No. Customers search providers, book open time slots, message providers, and post Gig wall requests at no cost."
+    },
+    {
+      "q": "Where does Luminexa work?",
+      "a": "Luminexa is built for Canada. Customers enter any Canadian address or postal code and see providers whose service area covers them. Ottawa and Toronto are launch cities."
     }
   ]
 }

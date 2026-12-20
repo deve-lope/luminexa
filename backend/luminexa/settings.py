@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 from decouple import config
@@ -48,6 +49,8 @@ INSTALLED_APPS = [
     'corsheaders',
     'businesses',
     'jobs',
+    'oauth2_provider',
+    'muse_connector',
     'anymail',
 ]
 
@@ -154,15 +157,48 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.IsAuthenticated',
     ],
     'DEFAULT_THROTTLE_RATES': {
-        'login': '20/minute',
+        'anon_burst': config('THROTTLE_ANON_BURST', default='120/minute'),
+        'anon_sustained': config('THROTTLE_ANON_SUSTAINED', default='5000/day'),
+        'user_burst': config('THROTTLE_USER_BURST', default='600/minute'),
+        'login': '1000/minute' if 'test' in sys.argv else '20/minute',
+        'register': '10/hour',
         'password_reset': '10/hour',
         'booking_create': '60/hour',
         'service_inquiry': '30/hour',
         'register_business': '5/hour',
         'map_search': '60/minute',
+        'geocode': '30/minute',
         'business_type_write': '10/hour',
+        'muse_consent': '20/hour',
+        'muse_mcp': '60/minute',
+        # Every Muse connect registers a client from Meta's shared egress IPs.
+        'muse_register': config('THROTTLE_MUSE_REGISTER', default='120/hour'),
     },
+    'NUM_PROXIES': 1,
 }
+
+OAUTH2_PROVIDER = {
+    'PKCE_REQUIRED': True,
+    'SCOPES': {
+        'read': 'Read your Luminexa schedule, booking requests, and services',
+    },
+    'DEFAULT_SCOPES': ['read'],
+    'ACCESS_TOKEN_EXPIRE_SECONDS': 60 * 60,
+    'REFRESH_TOKEN_EXPIRE_SECONDS': 60 * 60 * 24 * 30,
+    'ROTATE_REFRESH_TOKEN': True,
+    'AUTHORIZATION_CODE_EXPIRE_SECONDS': 60 * 5,
+    'ALLOWED_REDIRECT_URI_SCHEMES': ['https', 'http'] if DEBUG else ['https'],
+    # Only muse_connector.registration.MuseClientRegistrationView is routed; the RFC 7592
+    # update endpoint skips permission checks and would let a client change its redirect URI.
+    'DCR_ENABLED': True,
+    'DCR_REGISTRATION_PERMISSION_CLASSES': ('muse_connector.registration.MuseRegistrationPermission',),
+}
+
+# Dynamic client registration only accepts these redirect URIs (Meta Muse's OAuth callback).
+MUSE_REDIRECT_URIS = config(
+    'MUSE_REDIRECT_URIS',
+    default='https://agent.meta.ai/api/hatch/oauth/callback',
+).split()
 
 CORS_ALLOWED_ORIGINS = [
     origin.strip()

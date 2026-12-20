@@ -144,91 +144,460 @@
   ],
   "alternatives": {
     "hub": {
-      "title": "Luminexa alternatives to Jobber, Odoo & more",
-      "description": "Compare Luminexa with Jobber, Odoo, and other tools. Luminexa is a local booking marketplace for customers and providers in Ottawa and Toronto.",
-      "h1": "Looking for a Jobber or Odoo alternative?",
-      "intro": "Some teams compare Luminexa with Jobber or Odoo. They solve different jobs. Luminexa is a marketplace where customers book nearby providers; Jobber and Odoo are software suites businesses use to run their own operations."
+      "title": "Jobber, Housecall Pro & Square alternatives | Luminexa",
+      "description": "Compare Luminexa with Jobber, Housecall Pro, Square Appointments, and Odoo. Luminexa lists your business in local search and gives you booking, messages, and invoices with no monthly fee and no booking commission.",
+      "kicker": "Compare",
+      "h1": "How Luminexa compares for local service businesses",
+      "intro": "Jobber, Housecall Pro, Square Appointments, and Odoo help you manage clients you already have. Luminexa does that too — and lists you where nearby customers search, with no monthly fee and no booking commission.",
+      "overview": {
+        "caption": "Value snapshot for a new or solo service provider",
+        "columns": [
+          "Tool",
+          "Starting price",
+          "Booking + invoices",
+          "Helps you find new customers",
+          "Best for"
+        ],
+        "rows": [
+          [
+            "Luminexa",
+            "$0 / month (Starter) — no booking commission",
+            "Yes",
+            "Yes — listed in local search",
+            "New and growing local providers"
+          ],
+          [
+            "Jobber",
+            "About US$29–49 / month",
+            "Yes (deep field-service)",
+            "Not a customer marketplace",
+            "Established crews and field ops"
+          ],
+          [
+            "Housecall Pro",
+            "About US$59–79 / month",
+            "Yes (full home-service suite)",
+            "Not a customer marketplace",
+            "Larger home-service teams"
+          ],
+          [
+            "Square Appointments",
+            "Free tier; paid tiers available",
+            "Calendar + Square payments",
+            "Not a customer marketplace",
+            "Shops already on Square POS"
+          ],
+          [
+            "Odoo",
+            "Varies by edition and hosting",
+            "With apps and setup",
+            "Not a customer marketplace",
+            "Company-wide ERP"
+          ]
+        ],
+        "note": "Competitor prices are approximate list prices and change often — verify on each vendor’s site."
+      },
+      "reasons": [
+        {
+          "title": "No monthly fee",
+          "body": "Starter covers your listing, booking page, calendar, messages, and invoices."
+        },
+        {
+          "title": "Customers can find you",
+          "body": "Your business appears when nearby customers search for the services you offer."
+        },
+        {
+          "title": "Keep what you earn",
+          "body": "No booking commission. Cash and e-transfer payments carry no platform fee."
+        }
+      ]
     },
     "pages": [
       {
         "slug": "jobber",
         "competitor": "Jobber",
-        "title": "Jobber alternative for booking local jobs | Luminexa",
-        "description": "Looking for a Jobber alternative? Luminexa helps customers book local services near them in Ottawa and Toronto — while Jobber is field-service software for running your own crew.",
-        "h1": "Jobber alternative: book local jobs on Luminexa",
-        "lead": "Jobber helps contractors manage their own customers, quotes, and invoices. Luminexa is different: homeowners and businesses find nearby providers and book open time slots.",
-        "image": "/images/home-hero.jpg",
+        "title": "Jobber alternative with no monthly fee | Luminexa",
+        "description": "Looking for a Jobber alternative? Luminexa gives new local service providers booking, schedule, clients, and invoices with no monthly fee — and lists you in local search. Jobber is deeper field-service software from about US$29–49/month.",
+        "h1": "A simpler Jobber alternative that also brings you customers",
+        "lead": "Jobber helps contractors run jobs, quotes, and invoices for clients they already have. Luminexa gives you booking, messages, and invoices with no monthly fee — and lists you where nearby customers search.",
+        "image": "/images/og-home.jpg",
+        "comparison": {
+          "caption": "Luminexa vs Jobber for a new or solo provider",
+          "columns": [
+            "Capability",
+            "Luminexa",
+            "Jobber"
+          ],
+          "rows": [
+            [
+              "Best for",
+              "New and solo providers who want booking, invoices, and new customers",
+              "Established businesses running crews and field ops"
+            ],
+            [
+              "Starting price",
+              "$0 / month (Starter) — no booking commission",
+              "About US$29–49 / month (plans change)"
+            ],
+            [
+              "Listed where local customers search",
+              "Yes",
+              "No"
+            ],
+            [
+              "Online booking with open time slots",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Shareable booking page",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Quotes and requests",
+              "Yes",
+              "Yes (strong quoting)"
+            ],
+            [
+              "Invoices",
+              "Yes — cash and e-transfer at no fee",
+              "Yes"
+            ],
+            [
+              "Card payments",
+              "Pro — 0.5% Luminexa fee + Stripe",
+              "Yes"
+            ],
+            [
+              "Clients list",
+              "Yes (CSV import)",
+              "Yes"
+            ],
+            [
+              "Crew dispatch and deep field-service tools",
+              "Not a full field-service suite",
+              "Strong"
+            ],
+            [
+              "Apps",
+              "Web, iOS, Android",
+              "Web, iOS, Android"
+            ]
+          ],
+          "note": "Jobber prices are approximate USD list prices and change often — verify on Jobber’s site."
+        },
         "sections": [
           {
             "h2": "What Jobber is for",
-            "p": "Jobber is field service management software. Providers use it to schedule their own jobs, send quotes, invoice clients, and track work for the customers they already have."
+            "p": "Jobber is field service management software. Businesses use it to schedule jobs, send quotes, invoice clients, and dispatch crews — most useful once you already have a steady book of clients."
           },
           {
             "h2": "What Luminexa is for",
-            "p": "Luminexa is a local service marketplace. Customers search by address, see providers whose service area covers them, and book real availability — snow removal, car detailing, cleaning, and more in Ottawa and Toronto."
+            "p": "Luminexa is a booking and business app for local service providers, plus a local marketplace. Publish services, open your calendar, share your booking page, message clients, and send invoices — and get found by nearby customers."
           },
           {
             "h2": "When Luminexa is the better fit",
-            "p": "Choose Luminexa when you want customers to discover you (or you want to hire help nearby) without cold-calling. Providers publish services, a radius, and a calendar. Customers only see you if they are inside both their search radius and your service area."
+            "p": "Choose Luminexa when you are new or solo and want booking and invoices without a monthly subscription, and you want customers to find you instead of only managing the ones you have."
           },
           {
             "h2": "When Jobber may still be right",
-            "p": "Keep Jobber (or similar FSM tools) if you mainly need back-office software for an existing book of business — quoting, invoicing, and crew dispatch — and you are not looking for a consumer marketplace."
+            "p": "Keep Jobber if you run a larger crew and need advanced dispatch, routing, and back-office tools built for a busy existing client base."
           }
         ],
         "faq": [
           {
-            "q": "Is Luminexa a Jobber competitor?",
-            "a": "Only partly. People searching for a Jobber alternative sometimes want simpler booking or more customer demand. Luminexa competes on marketplace booking; Jobber competes as contractor operations software."
+            "q": "Is Luminexa a cheaper Jobber alternative?",
+            "a": "Yes for most new providers. Luminexa Starter has no monthly fee and no booking commission. Jobber is a deeper field-service product that starts at a monthly USD price."
           },
           {
             "q": "Can I use Luminexa instead of Jobber?",
-            "a": "If your goal is getting booked by nearby customers in Ottawa or Toronto, yes — list on Luminexa. If you need full invoicing and CRM for offline clients, you may still want dedicated FSM software alongside or instead."
+            "a": "If you need clients to book open times, plus messages and invoices, yes. If you need full crew dispatch and heavy field-service tools, Jobber may still fit better."
           },
           {
             "q": "Where does Luminexa work?",
-            "a": "Launch cities are Ottawa and Toronto, Ontario. Search is distance-based: a provider appears only when you are inside both your search radius and their service area."
+            "a": "Luminexa is built for Canada, on web, iOS, and Android. Ottawa and Toronto are launch cities."
+          }
+        ]
+      },
+      {
+        "slug": "housecall-pro",
+        "competitor": "Housecall Pro",
+        "title": "Housecall Pro alternative with no monthly fee | Luminexa",
+        "description": "Looking for a Housecall Pro alternative? Luminexa gives new home-service providers booking, schedule, messages, and invoices with no monthly fee, and lists you in local search. Housecall Pro starts around US$59+/month.",
+        "h1": "A Housecall Pro alternative for providers just getting started",
+        "lead": "Housecall Pro is full home-service software for scheduling, estimates, and payments. Luminexa covers booking, messages, and invoices with no monthly fee — and helps nearby customers find you.",
+        "image": "/images/og-home.jpg",
+        "comparison": {
+          "caption": "Luminexa vs Housecall Pro for a new or solo provider",
+          "columns": [
+            "Capability",
+            "Luminexa",
+            "Housecall Pro"
+          ],
+          "rows": [
+            [
+              "Best for",
+              "New providers who want booking, invoices, and new customers",
+              "Established home-service teams needing deep ops"
+            ],
+            [
+              "Starting price",
+              "$0 / month (Starter) — no booking commission",
+              "About US$59–79 / month (plans change)"
+            ],
+            [
+              "Listed where local customers search",
+              "Yes",
+              "No"
+            ],
+            [
+              "Online booking",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Shareable booking page",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Estimates, invoices, payments",
+              "Quotes and invoices; card payments on Pro",
+              "Strong estimates, invoices, payments"
+            ],
+            [
+              "GPS and advanced routing",
+              "Not a full dispatch suite",
+              "Strong on higher plans"
+            ],
+            [
+              "Pricing currency",
+              "CAD",
+              "Usually USD"
+            ],
+            [
+              "Apps",
+              "Web, iOS, Android",
+              "Web, iOS, Android"
+            ]
+          ],
+          "note": "Housecall Pro prices are approximate USD list prices and change often — verify on their site."
+        },
+        "sections": [
+          {
+            "h2": "What Housecall Pro is for",
+            "p": "Housecall Pro is field-service software for home-service businesses: scheduling, estimates, invoicing, payments, and team tools as you grow."
+          },
+          {
+            "h2": "What Luminexa is for",
+            "p": "Luminexa gives providers services, availability, messages, clients, and invoices in one dashboard — plus a shareable booking page and a listing in local search."
+          },
+          {
+            "h2": "When Luminexa is the better fit",
+            "p": "Pick Luminexa when you are starting out and want booking, invoices, and new customers without a monthly USD subscription."
+          },
+          {
+            "h2": "When Housecall Pro may still be right",
+            "p": "Keep Housecall Pro if you need advanced routing, larger crew tools, or a mature field-service stack for a busy existing client base."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Is Luminexa a Housecall Pro alternative?",
+            "a": "For new providers who want booking and invoices with no monthly fee, yes. Housecall Pro stays stronger as a full home-service suite for larger teams."
+          },
+          {
+            "q": "How much is Luminexa compared with Housecall Pro?",
+            "a": "Luminexa Starter has no monthly fee and no booking commission. Housecall Pro starts at a monthly USD price depending on plan — confirm on their pricing page."
+          },
+          {
+            "q": "Where does Luminexa work?",
+            "a": "Luminexa is built for Canada, on web, iOS, and Android. Ottawa and Toronto are launch cities."
+          }
+        ]
+      },
+      {
+        "slug": "square-appointments",
+        "competitor": "Square Appointments",
+        "title": "Square Appointments alternative for service providers | Luminexa",
+        "description": "Comparing Square Appointments and Luminexa? Both have a no-cost way to start. Luminexa adds clients, messages, invoices, and a listing in local search — without Square hardware.",
+        "h1": "A Square Appointments alternative built for local services",
+        "lead": "Square Appointments is a calendar tied to Square payments. Luminexa gives local service providers booking, clients, messages, and invoices with no monthly fee — and lists you where nearby customers search.",
+        "image": "/images/og-home.jpg",
+        "comparison": {
+          "caption": "Luminexa vs Square Appointments for a new or solo provider",
+          "columns": [
+            "Capability",
+            "Luminexa",
+            "Square Appointments"
+          ],
+          "rows": [
+            [
+              "Best for",
+              "Local service providers who want booking, business tools, and new customers",
+              "Shops and providers already on Square POS"
+            ],
+            [
+              "Starting price",
+              "$0 / month (Starter) — no booking commission",
+              "Free tier; paid tiers add features"
+            ],
+            [
+              "Listed where local customers search",
+              "Yes",
+              "No"
+            ],
+            [
+              "Online booking calendar",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Shareable booking page",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Clients and messages",
+              "Yes",
+              "Varies by plan"
+            ],
+            [
+              "Invoices",
+              "Yes; card payments on Pro",
+              "Yes (Square payments)"
+            ],
+            [
+              "POS and retail hardware",
+              "Not a POS suite",
+              "Strong Square ecosystem"
+            ],
+            [
+              "Apps",
+              "Web, iOS, Android",
+              "Web + Square apps"
+            ]
+          ],
+          "note": "Square plan names and fees change — verify on Square’s site."
+        },
+        "sections": [
+          {
+            "h2": "What Square Appointments is for",
+            "p": "Square Appointments is scheduling software tied to Square payments. It works best when you already run a shop on Square POS."
+          },
+          {
+            "h2": "What Luminexa is for",
+            "p": "Luminexa is a booking and business app for local services: services, open slots, booking rules, messages, clients, invoices, a shareable booking page, and a listing in local search — no hardware needed."
+          },
+          {
+            "h2": "When Luminexa is the better fit",
+            "p": "Choose Luminexa for mobile and home services like snow removal, detailing, cleaning, or handyman work, where customers need to find you and book a time."
+          },
+          {
+            "h2": "When Square may still be right",
+            "p": "Keep Square if you mainly need POS hardware, gift cards, and a calendar tightly tied to in-store Square payments."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Is Luminexa free like Square Appointments?",
+            "a": "Luminexa Starter has no monthly fee and no booking commission, and customers book at no cost. Pro adds optional extras like card payments, advanced analytics, and team seats."
+          },
+          {
+            "q": "Does Luminexa replace Square POS?",
+            "a": "No. Luminexa is not a POS or retail suite. You can keep Square for in-person payments and use Luminexa for booking and job tools."
+          },
+          {
+            "q": "Where does Luminexa work?",
+            "a": "Luminexa is built for Canada, on web, iOS, and Android. Ottawa and Toronto are launch cities."
           }
         ]
       },
       {
         "slug": "odoo",
         "competitor": "Odoo",
-        "title": "Odoo alternative for local service booking | Luminexa",
-        "description": "Looking for an Odoo alternative focused on local services? Luminexa is a booking marketplace for Ottawa and Toronto — not a full ERP suite.",
-        "h1": "Odoo alternative for local service booking",
-        "lead": "Odoo is a broad ERP platform (CRM, accounting, inventory, and more). Luminexa is a focused marketplace: customers book local jobs; providers publish services and open times.",
-        "image": "/images/home-hero.jpg",
+        "title": "Odoo alternative for service booking | Luminexa",
+        "description": "Looking for an Odoo alternative focused on service booking? Luminexa is a booking and business app for local providers with no monthly fee — not a full ERP suite.",
+        "h1": "An Odoo alternative focused on booking local jobs",
+        "lead": "Odoo is a broad ERP platform for accounting, inventory, CRM, and more. Luminexa is focused: publish services, open your calendar, take bookings, and send invoices — with no setup project and no monthly fee.",
+        "image": "/images/og-home.jpg",
+        "comparison": {
+          "caption": "Luminexa vs Odoo for a new or solo provider",
+          "columns": [
+            "Capability",
+            "Luminexa",
+            "Odoo"
+          ],
+          "rows": [
+            [
+              "Best for",
+              "Service booking and light business tools",
+              "Company-wide ERP with many modules"
+            ],
+            [
+              "Getting started",
+              "List services and open your calendar",
+              "Often heavy configuration"
+            ],
+            [
+              "Starting price",
+              "$0 / month (Starter) — no booking commission",
+              "Depends on edition and hosting"
+            ],
+            [
+              "Listed where local customers search",
+              "Yes",
+              "No"
+            ],
+            [
+              "Online booking",
+              "Yes",
+              "With apps and setup"
+            ],
+            [
+              "Accounting, inventory, manufacturing",
+              "Not an ERP",
+              "Yes"
+            ],
+            [
+              "Apps",
+              "Web, iOS, Android",
+              "Web + Odoo apps"
+            ]
+          ],
+          "note": "Odoo pricing depends on edition and hosting — check Odoo’s site."
+        },
         "sections": [
           {
             "h2": "What Odoo is for",
-            "p": "Odoo is an all-in-one business suite. Companies use it to run many departments — sales, accounting, inventory, websites, and custom apps — often with heavy configuration."
+            "p": "Odoo is an all-in-one business suite. Companies use it to run many departments — sales, accounting, inventory, websites, and custom apps — often with significant setup."
           },
           {
             "h2": "What Luminexa is for",
-            "p": "Luminexa helps people book everyday local services near them: snow removal, car detailing, gardening, cleaning, and similar jobs. Providers set a service area and calendar; customers book without phone tag."
+            "p": "Luminexa helps local service providers run booking and day-to-day work: services, availability, messages, clients, and invoices — ready in minutes."
           },
           {
             "h2": "When Luminexa is the better fit",
-            "p": "Pick Luminexa when you need customer-facing booking for local services in Ottawa or Toronto — not a company-wide ERP. Setup is marketplace listing and availability, not months of ERP modules."
+            "p": "Pick Luminexa when you need customer-facing booking and simple business tools, not a company-wide ERP."
           },
           {
             "h2": "When Odoo may still be right",
-            "p": "Keep Odoo if you need integrated accounting, inventory, manufacturing, or a custom internal stack. Luminexa does not replace a full ERP."
+            "p": "Keep Odoo if you need integrated accounting, inventory, manufacturing, or a custom internal stack. Luminexa does not replace an ERP."
           }
         ],
         "faq": [
           {
             "q": "Is Luminexa an Odoo alternative?",
-            "a": "For local service booking and customer discovery, yes. For ERP, accounting, or inventory, no — those are different product categories."
+            "a": "For service booking and provider tools, yes. For ERP, accounting, or inventory, no — those are different products."
           },
           {
-            "q": "Can providers on Luminexa still use Odoo?",
-            "a": "Yes. Many businesses keep their own tools for books and ops while using Luminexa so nearby customers can find and book them."
+            "q": "Can I use Luminexa alongside Odoo?",
+            "a": "Yes. Many businesses keep accounting or ERP software for their books and use Luminexa for booking and client scheduling."
           },
           {
-            "q": "Where can I book on Luminexa?",
-            "a": "Ottawa and Toronto are launch cities. Enter your address or postal code to see providers who cover your location."
+            "q": "Where does Luminexa work?",
+            "a": "Luminexa is built for Canada, on web, iOS, and Android. Ottawa and Toronto are launch cities."
           }
         ]
       }
@@ -240,18 +609,54 @@
       "city": "Ottawa",
       "region": "Ontario",
       "neighbourhoods": [
-        { "slug": "centretown", "name": "Centretown" },
-        { "slug": "the-glebe", "name": "The Glebe" },
-        { "slug": "westboro", "name": "Westboro" },
-        { "slug": "hintonburg", "name": "Hintonburg" },
-        { "slug": "vanier", "name": "Vanier" },
-        { "slug": "nepean", "name": "Nepean" },
-        { "slug": "kanata", "name": "Kanata" },
-        { "slug": "barrhaven", "name": "Barrhaven" },
-        { "slug": "orleans", "name": "Orléans" },
-        { "slug": "stittsville", "name": "Stittsville" },
-        { "slug": "sandy-hill", "name": "Sandy Hill" },
-        { "slug": "alta-vista", "name": "Alta Vista" }
+        {
+          "slug": "centretown",
+          "name": "Centretown"
+        },
+        {
+          "slug": "the-glebe",
+          "name": "The Glebe"
+        },
+        {
+          "slug": "westboro",
+          "name": "Westboro"
+        },
+        {
+          "slug": "hintonburg",
+          "name": "Hintonburg"
+        },
+        {
+          "slug": "vanier",
+          "name": "Vanier"
+        },
+        {
+          "slug": "nepean",
+          "name": "Nepean"
+        },
+        {
+          "slug": "kanata",
+          "name": "Kanata"
+        },
+        {
+          "slug": "barrhaven",
+          "name": "Barrhaven"
+        },
+        {
+          "slug": "orleans",
+          "name": "Orléans"
+        },
+        {
+          "slug": "stittsville",
+          "name": "Stittsville"
+        },
+        {
+          "slug": "sandy-hill",
+          "name": "Sandy Hill"
+        },
+        {
+          "slug": "alta-vista",
+          "name": "Alta Vista"
+        }
       ],
       "hub": {
         "title": "Book local services in Ottawa | Luminexa",
@@ -293,18 +698,54 @@
       "city": "Toronto",
       "region": "Ontario",
       "neighbourhoods": [
-        { "slug": "downtown", "name": "Downtown" },
-        { "slug": "midtown", "name": "Midtown" },
-        { "slug": "the-beaches", "name": "The Beaches" },
-        { "slug": "leslieville", "name": "Leslieville" },
-        { "slug": "liberty-village", "name": "Liberty Village" },
-        { "slug": "yorkville", "name": "Yorkville" },
-        { "slug": "north-york", "name": "North York" },
-        { "slug": "scarborough", "name": "Scarborough" },
-        { "slug": "etobicoke", "name": "Etobicoke" },
-        { "slug": "east-york", "name": "East York" },
-        { "slug": "the-annex", "name": "The Annex" },
-        { "slug": "parkdale", "name": "Parkdale" }
+        {
+          "slug": "downtown",
+          "name": "Downtown"
+        },
+        {
+          "slug": "midtown",
+          "name": "Midtown"
+        },
+        {
+          "slug": "the-beaches",
+          "name": "The Beaches"
+        },
+        {
+          "slug": "leslieville",
+          "name": "Leslieville"
+        },
+        {
+          "slug": "liberty-village",
+          "name": "Liberty Village"
+        },
+        {
+          "slug": "yorkville",
+          "name": "Yorkville"
+        },
+        {
+          "slug": "north-york",
+          "name": "North York"
+        },
+        {
+          "slug": "scarborough",
+          "name": "Scarborough"
+        },
+        {
+          "slug": "etobicoke",
+          "name": "Etobicoke"
+        },
+        {
+          "slug": "east-york",
+          "name": "East York"
+        },
+        {
+          "slug": "the-annex",
+          "name": "The Annex"
+        },
+        {
+          "slug": "parkdale",
+          "name": "Parkdale"
+        }
       ],
       "hub": {
         "title": "Book local services in Toronto | Luminexa",

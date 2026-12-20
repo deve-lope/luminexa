@@ -43,6 +43,7 @@ import ProviderMyQuotesPage from './pages/provider/ProviderMyQuotesPage';
 import CustomerProviderRoutes from './layouts/CustomerProviderRoutes';
 import CustomerBookServicePage from './pages/customer/CustomerBookServicePage';
 import AcceptStaffInvitePage from './pages/AcceptStaffInvitePage';
+import MuseConnectPage from './pages/MuseConnectPage';
 import BookRouteLayout from './layouts/BookRouteLayout';
 import BookingStorefrontPage from './pages/BookingStorefrontPage';
 import ServicesBrowseWrapper from './pages/ServicesBrowseWrapper';
@@ -177,6 +178,7 @@ function AppRoutes() {
         <Route path="/check-email" element={<CheckEmailPage />} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="/accept-staff-invite" element={<AcceptStaffInvitePage />} />
+        <Route path="/connect/muse" element={<MuseConnectPage />} />
         <Route path="/snow/:token" element={<SnowStopStatusPage />} />
         <Route
           path="/customer/setup"

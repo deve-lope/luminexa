@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import BookingPolicySettings from '../../components/provider/BookingPolicySettings';
+import MuseConnectCard from '../../components/provider/MuseConnectCard';
 import OrganizationTimezoneField from '../../components/provider/OrganizationTimezoneField';
 import ProviderBooksSettings from '../../components/provider/ProviderBooksSettings';
 import ProviderReferralSettings from '../../components/provider/ProviderReferralSettings';
@@ -550,6 +551,9 @@ export default function ProviderSettingsPage() {
           />
         )}
       </SettingsSectionOverlay>
+      <div className="mt-4">
+        <MuseConnectCard />
+      </div>
     </div>
   );
 }
