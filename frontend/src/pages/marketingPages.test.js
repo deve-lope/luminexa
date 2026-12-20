@@ -28,6 +28,7 @@ function renderPage(el) {
 test('home renders with pricing', () => {
   const div = renderPage(<LuminexaHomePage />);
   expect(div.textContent).toContain('Starter');
+  expect(div.querySelector('a[href="/alternatives"]')).not.toBeNull();
 });
 test('pricing page renders', () => {
   const div = renderPage(<PricingPage />);
