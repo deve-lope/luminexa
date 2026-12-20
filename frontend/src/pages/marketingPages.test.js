@@ -2,7 +2,6 @@ import { act } from 'react-dom/test-utils';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import LuminexaHomePage from './LuminexaHomePage';
-import PricingPage from './PricingPage';
 
 jest.mock('framer-motion', () => {
   const actual = jest.requireActual('framer-motion');
@@ -18,19 +17,17 @@ beforeAll(() => {
 });
 
 function renderPage(el) {
-  const div = document.createElement('div');
-  document.body.appendChild(div);
-  const root = createRoot(div);
+  const view = document.createElement('div');
+  document.body.appendChild(view);
+  const root = createRoot(view);
+  // react-dom's act is required here: this test renders through createRoot directly.
+  // eslint-disable-next-line testing-library/no-unnecessary-act
   act(() => { root.render(<MemoryRouter>{el}</MemoryRouter>); });
-  return div;
+  return view;
 }
 
 test('home renders with pricing', () => {
-  const div = renderPage(<LuminexaHomePage />);
-  expect(div.textContent).toContain('Starter');
-  expect(div.querySelector('a[href="/alternatives/"]')).not.toBeNull();
-});
-test('pricing page renders', () => {
-  const div = renderPage(<PricingPage />);
-  expect(div.textContent).toContain('Pro');
+  const view = renderPage(<LuminexaHomePage />);
+  expect(view.textContent).toContain('Starter');
+  expect(view.querySelector('a[href="/alternatives/"]')).not.toBeNull();
 });

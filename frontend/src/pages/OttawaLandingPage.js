@@ -3,7 +3,6 @@ import SeoHead from '../components/SeoHead';
 import InstagramLink from '../components/marketing/InstagramLink';
 import { PLAY_STORE_URL, getAppStoreUrl } from '../utils/storeLinks';
 import {
-  alternativeBySlug,
   cityBySlug,
   citySeo,
   nearMeCategories,
@@ -479,131 +478,6 @@ export function CityCategoryPage() {
   return <Navigate to={`/${city.slug}`} replace />;
 }
 
-export function AlternativesHubPage() {
-  const alt = citySeo.alternatives;
-  if (!alt) return <Navigate to="/" replace />;
-  const canonical = `${citySeo.siteUrl}/alternatives/`;
-  return (
-    <CityLayout
-      kicker="Compare"
-      title={alt.hub.title}
-      description={alt.hub.description}
-      canonical={canonical}
-      h1={alt.hub.h1}
-      lead={alt.hub.intro}
-      secondaryTo="/services"
-      secondaryLabel="Find local help"
-      jsonLd={[
-        {
-          '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          name: alt.hub.title,
-          url: canonical,
-          description: alt.hub.description,
-        },
-      ]}
-    >
-      <p>{alt.hub.intro}</p>
-      <h2 className="pt-4 text-base font-semibold text-slate-900">Compare</h2>
-      <ul className="list-disc space-y-2 pl-5">
-        {alt.pages.map((p) => (
-          <li key={p.slug}>
-            <Link to={`/alternatives/${p.slug}`} className="font-medium text-teal-700">
-              {p.competitor} alternative
-            </Link>
-            {' — '}
-            {p.lead}
-          </li>
-        ))}
-      </ul>
-      <h2 className="pt-4 text-base font-semibold text-slate-900">Book local services instead</h2>
-      <p>
-        If you need help near you — not ERP or field-service back office — start in{' '}
-        <Link to="/ottawa" className="font-medium text-teal-700">
-          Ottawa
-        </Link>{' '}
-        or{' '}
-        <Link to="/toronto" className="font-medium text-teal-700">
-          Toronto
-        </Link>
-        , or open{' '}
-        <Link to="/ottawa/near-me" className="font-medium text-teal-700">
-          services near me in Ottawa
-        </Link>
-        .
-      </p>
-    </CityLayout>
-  );
-}
-
-export function AlternativePage() {
-  const { slug } = useParams();
-  const page = alternativeBySlug(slug);
-  if (!page) return <Navigate to="/alternatives" replace />;
-  const canonical = `${citySeo.siteUrl}/alternatives/${page.slug}/`;
-  return (
-    <CityLayout
-      kicker={`${page.competitor} alternative`}
-      title={page.title}
-      description={page.description}
-      canonical={canonical}
-      h1={page.h1}
-      lead={page.lead}
-      image={page.image}
-      secondaryTo="/services"
-      secondaryLabel="Book local services"
-      jsonLd={[
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: page.faq.map((item) => ({
-            '@type': 'Question',
-            name: item.q,
-            acceptedAnswer: { '@type': 'Answer', text: item.a },
-          })),
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebPage',
-          name: page.title,
-          url: canonical,
-          description: page.description,
-        },
-      ]}
-    >
-      <p>{page.lead}</p>
-      {page.sections.map((s) => (
-        <section key={s.h2}>
-          <h2 className="pt-4 text-base font-semibold text-slate-900">{s.h2}</h2>
-          <p>{s.p}</p>
-        </section>
-      ))}
-      {page.faq.map((item) => (
-        <section key={item.q}>
-          <h2 className="pt-4 text-base font-semibold text-slate-900">{item.q}</h2>
-          <p>{item.a}</p>
-        </section>
-      ))}
-      <p>
-        Also see{' '}
-        <a href="/alternatives/" className="font-medium text-teal-700">
-          all alternatives
-        </a>
-        ,{' '}
-        <Link to="/ottawa/near-me" className="font-medium text-teal-700">
-          Ottawa near me
-        </Link>
-        , and{' '}
-        <Link to="/toronto/near-me" className="font-medium text-teal-700">
-          Toronto near me
-        </Link>
-        .
-      </p>
-    </CityLayout>
-  );
-}
-
-/** @deprecated Use CityHubPage */
 export const OttawaHubPage = CityHubPage;
 /** @deprecated Use CityCategoryPage */
 export const OttawaCategoryPage = CityCategoryPage;
