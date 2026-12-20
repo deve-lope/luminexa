@@ -105,12 +105,12 @@ function CityLayout({
                 {c.city}
               </Link>
             ))}
-            <Link to="/alternatives" className="text-teal-700 hover:underline">
+            <a href="/alternatives/" className="text-teal-700 hover:underline">
               Alternatives
-            </Link>
-            <Link to="/pricing" className="text-teal-700 hover:underline">
+            </a>
+            <a href="/pricing/" className="text-teal-700 hover:underline">
               Pricing
-            </Link>
+            </a>
             <Link to="/privacy" className="hover:text-teal-700">
               Privacy
             </Link>
@@ -586,9 +586,9 @@ export function AlternativePage() {
       ))}
       <p>
         Also see{' '}
-        <Link to="/alternatives" className="font-medium text-teal-700">
+        <a href="/alternatives/" className="font-medium text-teal-700">
           all alternatives
-        </Link>
+        </a>
         ,{' '}
         <Link to="/ottawa/near-me" className="font-medium text-teal-700">
           Ottawa near me

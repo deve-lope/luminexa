@@ -143,14 +143,14 @@ function SiteHeader({ appBackTo = null }) {
             </Link>
           ) : (
             <>
-              <Link
-                to="/pricing"
+              <a
+                href="/pricing/"
                 className={`hidden min-h-[44px] items-center px-3 text-sm font-medium transition md:inline-flex ${
                   solid ? 'text-slate-700 hover:text-teal-700' : 'text-white/90 hover:text-white'
                 }`}
               >
                 Pricing
-              </Link>
+              </a>
               <a
                 href="/alternatives/"
                 className={`hidden min-h-[44px] items-center px-3 text-sm font-medium transition md:inline-flex ${
@@ -607,9 +607,9 @@ function SiteFooter({ findPath = '/services', inApp = false }) {
           </Link>
           {!inApp && (
             <>
-              <Link to="/pricing" className="hover:text-teal-700">
+              <a href="/pricing/" className="hover:text-teal-700">
                 Pricing
-              </Link>
+              </a>
               <a href="/alternatives/" className="hover:text-teal-700">
                 Compare
               </a>
