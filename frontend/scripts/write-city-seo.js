@@ -1425,11 +1425,9 @@ function writePrivacy() {
   );
 }
 
-function resetGeneratedDirs() {
-  ['ottawa', 'toronto', 'near-me', 'alternatives', 'pricing', 'privacy'].forEach((rel) => {
-    fs.rmSync(path.join(publicDir, rel), { recursive: true, force: true });
-  });
-}
+// Do not delete existing SEO pages. Pages that are committed but no longer
+// generated stay live, so their URLs don't fall through to the SPA shell.
+function resetGeneratedDirs() {}
 
 function write404() {
   const html = `<!DOCTYPE html>
