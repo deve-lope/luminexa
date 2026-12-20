@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { APP_URL } from '../../seo/site';
+
+const APP_URL = 'https://app.luminex-a.com';
 
 // Must match the resource in /.well-known/oauth-protected-resource, which uses app.luminex-a.com.
 function connectorOrigin() {
