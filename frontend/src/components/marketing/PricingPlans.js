@@ -51,7 +51,9 @@ function PlanColumn({ plan, featured = false }) {
       <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <span className="text-4xl font-extrabold tracking-tight sm:text-5xl">{priceMain}</span>
         {plan.period ? (
-          <span className={featured ? 'text-teal-100/80' : 'text-slate-500'}>/ {plan.period}</span>
+          <span className={featured ? 'text-teal-100/80' : 'text-slate-500'}>
+            {plan.period.startsWith('/') ? plan.period : `/ ${plan.period}`}
+          </span>
         ) : null}
       </p>
       <p className={`mt-2 text-sm ${featured ? 'text-teal-50/85' : 'text-slate-600'}`}>
@@ -75,12 +77,17 @@ function PlanColumn({ plan, featured = false }) {
       >
         {plan.cta}
       </Link>
+      {plan.footnote ? (
+        <p className={`mt-3 text-xs ${featured ? 'text-teal-100/80' : 'text-slate-500'}`}>
+          {plan.footnote}
+        </p>
+      ) : null}
     </motion.div>
   );
 }
 
 /**
- * Customers Free + Luminexa Pro cards (+ optional fees note).
+ * Starter + Pro provider cards, a customer note, and an optional fees note.
  * Shared by /pricing and the marketing homepage.
  */
 export default function PricingPlans({
@@ -89,10 +96,7 @@ export default function PricingPlans({
   showHeading = false,
   className = '',
 }) {
-  const customerPlan =
-    findPath && findPath !== pricing.customer.ctaHref
-      ? { ...pricing.customer, ctaHref: findPath }
-      : pricing.customer;
+  const { customerNote } = pricing;
 
   return (
     <div className={className}>
@@ -113,9 +117,17 @@ export default function PricingPlans({
       <div
         className={`grid gap-6 lg:grid-cols-2 lg:gap-8 ${showHeading ? 'mt-10 md:mt-12' : ''}`}
       >
-        <PlanColumn plan={customerPlan} />
-        <PlanColumn plan={pricing.provider} featured />
+        <PlanColumn plan={pricing.starter} />
+        <PlanColumn plan={pricing.pro} featured />
       </div>
+
+      <p className="mt-6 text-center text-sm text-slate-600">
+        <span className="font-semibold text-slate-900">{customerNote.title}</span>{' '}
+        {customerNote.body}{' '}
+        <Link to={findPath || customerNote.ctaHref} className="font-semibold text-teal-700 hover:underline">
+          {customerNote.cta}
+        </Link>
+      </p>
 
       {showFees ? (
         <motion.div
