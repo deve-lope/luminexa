@@ -12,6 +12,8 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from businesses.models import Organization
 
+MAX_EXTRA_CREW_SEATS = 50
+
 
 def platform_fee_percent() -> Decimal:
     """Luminexa’s share of each invoice card payment (not Stripe’s processing fee)."""
@@ -436,6 +438,8 @@ def sync_invoice_checkout_session(*, invoice, customer_user, session_id: str):
     payment_intent = session.get('payment_intent') or ''
     if isinstance(payment_intent, dict):
         payment_intent = payment_intent.get('id') or ''
+    if not payment_covers_invoice(invoice, session.get('amount_total'), session.get('currency')):
+        raise ValidationError({'detail': 'This payment does not match the current invoice total.'})
     return mark_invoice_paid_from_stripe(
         invoice=invoice,
         payment_intent_id=str(payment_intent),
@@ -461,10 +465,28 @@ def sync_invoice_payment_intent(*, invoice, customer_user, payment_intent_id: st
     if status != 'succeeded':
         raise ValidationError({'detail': 'Payment has not completed yet.', 'code': 'payment_incomplete'})
     pi_id = intent.get('id') if isinstance(intent, dict) else intent.id
+    received = intent.get('amount_received') if isinstance(intent, dict) else intent.amount_received
+    currency = intent.get('currency') if isinstance(intent, dict) else intent.currency
+    if not payment_covers_invoice(invoice, received, currency):
+        raise ValidationError({'detail': 'This payment does not match the current invoice total.'})
     return mark_invoice_paid_from_stripe(
         invoice=invoice,
         payment_intent_id=str(pi_id),
     )
+
+
+def payment_covers_invoice(invoice, amount_cents, currency) -> bool:
+    """A payment only settles an invoice if it covers the current total in the invoice currency.
+
+    Staff can raise an issued invoice's amount; an older, cheaper payment must not mark it paid.
+    """
+    try:
+        amount_cents = int(amount_cents)
+    except (TypeError, ValueError):
+        return False
+    if (currency or '').lower() != (invoice.currency or 'CAD').lower():
+        return False
+    return amount_cents >= amount_to_cents(invoice.amount)
 
 
 def mark_invoice_paid_from_stripe(*, invoice, payment_intent_id='', session_id=''):
@@ -538,6 +560,13 @@ def create_subscription_checkout(
 
     org = ensure_stripe_customer(org, owner_email=owner_email, owner_name=owner_name)
     extra_crew = max(0, int(extra_crew_seats or 0)) if plan == 'snow_monthly' else 0
+    if extra_crew and not (getattr(settings, 'STRIPE_PRICE_SNOW_EXTRA_CREW', '') or ''):
+        raise ValidationError({
+            'extra_crew_seats': 'Extra crew seats are not available yet.',
+            'code': 'stripe_price_missing',
+        })
+    if extra_crew > MAX_EXTRA_CREW_SEATS:
+        raise ValidationError({'extra_crew_seats': f'At most {MAX_EXTRA_CREW_SEATS} extra seats.'})
     subscription_data = {
         'metadata': {
             'organization_id': str(org.id),
@@ -642,21 +671,17 @@ def apply_subscription_from_stripe(*, org: Organization, subscription) -> Organi
 
 
 def _extra_crew_seats_from_subscription(subscription) -> int:
-    meta = subscription.get('metadata') or {}
-    try:
-        from_meta = int(meta.get('extra_crew_seats') or 0)
-    except (TypeError, ValueError):
-        from_meta = 0
+    """Paid seats only: the quantity of the extra-seat line item, never client metadata."""
     extra_price = getattr(settings, 'STRIPE_PRICE_SNOW_EXTRA_CREW', '') or ''
     if not extra_price:
-        return max(0, from_meta)
+        return 0
     items = (subscription.get('items') or {}).get('data') or []
     for item in items:
         price = item.get('price') or {}
         price_id = price.get('id') if isinstance(price, dict) else price
         if price_id == extra_price:
-            return max(0, int(item.get('quantity') or 0))
-    return max(0, from_meta)
+            return min(MAX_EXTRA_CREW_SEATS, max(0, int(item.get('quantity') or 0)))
+    return 0
 
 
 def sync_subscription_checkout_session(*, org: Organization, session_id: str) -> Organization:

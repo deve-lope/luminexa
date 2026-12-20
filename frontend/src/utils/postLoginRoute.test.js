@@ -28,4 +28,11 @@ describe('auth return path after sign-in / sign-up', () => {
     expect(isSafeNextPath('//evil.example')).toBe(false);
     expect(authPathWithNext('/login', '//evil.example')).toBe('/login');
   });
+
+  test('rejects backslash and control-character redirect tricks', () => {
+    expect(isSafeNextPath('/\\evil.example')).toBe(false);
+    expect(isSafeNextPath('/\t/evil.example')).toBe(false);
+    expect(isSafeNextPath('/\n/evil.example')).toBe(false);
+    expect(isSafeNextPath('/customer/bookings')).toBe(true);
+  });
 });

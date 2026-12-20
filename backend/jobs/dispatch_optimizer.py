@@ -237,17 +237,18 @@ def solo_detour_minutes(
     vehicles: int,
     speed_kmh: float,
     road_factor: float,
+    base_span_min: float | None = None,
+    time_limit_s: float = 2,
 ) -> float:
     """Extra minutes if candidate is inserted into an optimized seasonal-only plan."""
-    base = solve(
-        depot, base_stops,
-        vehicles=vehicles, speed_kmh=speed_kmh, road_factor=road_factor, time_limit_s=2,
-    )
+    if base_span_min is None:
+        base = solve(
+            depot, base_stops,
+            vehicles=vehicles, speed_kmh=speed_kmh, road_factor=road_factor, time_limit_s=time_limit_s,
+        )
+        base_span_min = float(base['totals']['span_min'])
     with_c = solve(
         depot, base_stops + [candidate],
-        vehicles=vehicles, speed_kmh=speed_kmh, road_factor=road_factor, time_limit_s=2,
+        vehicles=vehicles, speed_kmh=speed_kmh, road_factor=road_factor, time_limit_s=time_limit_s,
     )
-    return max(
-        0.0,
-        float(with_c['totals']['span_min']) - float(base['totals']['span_min']),
-    )
+    return max(0.0, float(with_c['totals']['span_min']) - base_span_min)

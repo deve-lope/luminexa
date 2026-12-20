@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from django.core.exceptions import ValidationError as DjangoValidationError
+from PIL import Image
 from rest_framework.exceptions import ValidationError
 
 # Keep in sync with ServiceGalleryImage.MAX_BYTES and nginx client_max_body_size.
@@ -18,6 +19,7 @@ ALLOWED_IMAGE_CONTENT_TYPES = {
     'image/webp',
     'image/gif',
 }
+ALLOWED_IMAGE_FORMATS = {'JPEG', 'PNG', 'WEBP', 'GIF', 'MPO'}
 ALLOWED_CHAT_FILE_EXTENSIONS = {
     '.pdf',
     '.doc',
@@ -63,7 +65,29 @@ def validate_uploaded_image(image_file, *, max_bytes=MAX_IMAGE_BYTES, field='ima
             field: 'Use a JPEG, PNG, WebP, or GIF image.',
         })
 
+    # Name and content_type are client-controlled; confirm the bytes are a real image.
+    if decoded_image_format(image_file) not in ALLOWED_IMAGE_FORMATS:
+        raise ValidationError({
+            field: 'Use a JPEG, PNG, WebP, or GIF image.',
+        })
+
     return image_file
+
+
+def decoded_image_format(image_file):
+    try:
+        image_file.seek(0)
+        with Image.open(image_file) as img:
+            fmt = (img.format or '').upper()
+            img.verify()
+        return fmt
+    except Exception:  # noqa: BLE001 - any decode failure (incl. decompression bombs) is invalid
+        return ''
+    finally:
+        try:
+            image_file.seek(0)
+        except Exception:  # noqa: BLE001
+            pass
 
 
 def validate_uploaded_image_django(image_file, *, max_bytes=MAX_IMAGE_BYTES):
@@ -99,15 +123,12 @@ def validate_chat_attachment(uploaded_file, *, field='attachment'):
     if size is not None and size > MAX_CHAT_ATTACHMENT_BYTES:
         raise ValidationError({field: 'Each file must be 10 MB or smaller.'})
 
-    if ext and ext not in ALLOWED_CHAT_FILE_EXTENSIONS:
+    # Stored files are served by extension, so require a known one (no .html, .svg, or none).
+    if ext not in ALLOWED_CHAT_FILE_EXTENSIONS:
         raise ValidationError({
             field: 'Use an image (JPEG, PNG, WebP, GIF) or a PDF/DOC/XLS/TXT/CSV file.',
         })
-    if (
-        content_type
-        and content_type not in ALLOWED_CHAT_FILE_CONTENT_TYPES
-        and not content_type.startswith('text/')
-    ):
+    if content_type and content_type not in ALLOWED_CHAT_FILE_CONTENT_TYPES:
         raise ValidationError({
             field: 'Use an image (JPEG, PNG, WebP, GIF) or a PDF/DOC/XLS/TXT/CSV file.',
         })

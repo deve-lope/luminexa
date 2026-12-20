@@ -3,6 +3,9 @@ import { getOnboardingPath, needsOnboarding } from './profileSetup';
 
 export const DJANGO_ADMIN_REDIRECT = '__DJANGO_ADMIN__';
 
+// Browsers strip tabs/newlines from URLs, so "/\t/evil.com" would become "//evil.com".
+const CONTROL_CHARS = /[\u0000-\u001F\u007F]/;
+
 /** In-app return path only — reject protocol-relative and empty values. */
 export function isSafeNextPath(nextPath) {
   return Boolean(
@@ -10,7 +13,8 @@ export function isSafeNextPath(nextPath) {
       typeof nextPath === 'string' &&
       nextPath.startsWith('/') &&
       !nextPath.startsWith('//') &&
-      !nextPath.includes('\\')
+      !nextPath.includes('\\') &&
+      !CONTROL_CHARS.test(nextPath)
   );
 }
 

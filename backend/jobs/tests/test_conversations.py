@@ -16,6 +16,17 @@ from jobs.models import AvailabilitySlot, Booking, CustomerServiceInquiry, Servi
     EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
     SECURE_SSL_REDIRECT=False,
 )
+
+def _png_bytes():
+    from io import BytesIO
+
+    from PIL import Image
+
+    buf = BytesIO()
+    Image.new('RGB', (1, 1), (255, 0, 0)).save(buf, format='PNG')
+    return buf.getvalue()
+
+
 class CustomerConversationsAPITests(TestCase):
     def setUp(self):
         self.client = APIClient()
@@ -245,19 +256,15 @@ class CustomerConversationsAPITests(TestCase):
         )
         self.assertEqual(res.status_code, 201, res.data)
         self.assertTrue(res.data.get('attachment_url'))
-        self.assertEqual(res.data.get('attachment_name'), 'notes.txt')
+        # Storage may suffix the name when a file with the same name already exists.
+        self.assertRegex(res.data.get('attachment_name'), r'^notes(_\w+)?\.txt$')
         self.assertFalse(res.data.get('attachment_is_image'))
         self.assertEqual(res.data.get('body'), 'See attached')
 
         # Attachment-only is allowed.
         img = SimpleUploadedFile(
             'photo.png',
-            (
-                b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01'
-                b'\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00'
-                b'\x00\x0cIDATx\x9cc\xf8\x0f\x00\x00\x01\x01\x00\x05\x18'
-                b'\xd8N\x00\x00\x00\x00IEND\xaeB`\x82'
-            ),
+            _png_bytes(),
             content_type='image/png',
         )
         res_img = self.client.post(
@@ -497,7 +504,7 @@ class ProviderConversationsAPITests(TestCase):
             kind=CustomerNotification.Kind.NEW_MESSAGE,
         ).first()
         self.assertIsNotNone(note)
-        self.assertEqual(note.link_path, '/customer/messages')
+        self.assertTrue(note.link_path.startswith('/customer/messages?conversation='))
 
         # First provider→customer message in a quiet thread still emails.
         self.assertEqual(len(mail.outbox), 1)

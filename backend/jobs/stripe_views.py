@@ -343,6 +343,11 @@ def _on_checkout_completed(session: dict) -> None:
         pi = session.get('payment_intent') or ''
         if isinstance(pi, dict):
             pi = pi.get('id') or ''
+        if not stripe_services.payment_covers_invoice(
+            invoice, session.get('amount_total'), session.get('currency'),
+        ):
+            logger.warning('Checkout %s does not cover invoice %s total', session.get('id'), invoice.pk)
+            return
         stripe_services.mark_invoice_paid_from_stripe(
             invoice=invoice,
             payment_intent_id=str(pi),
@@ -416,6 +421,9 @@ def _on_payment_intent_succeeded(pi: dict) -> None:
     except Invoice.DoesNotExist:
         return
     if invoice.status == Invoice.Status.PAID:
+        return
+    if not stripe_services.payment_covers_invoice(invoice, pi.get('amount_received'), pi.get('currency')):
+        logger.warning('PaymentIntent %s does not cover invoice %s total', pi.get('id'), invoice.pk)
         return
     stripe_services.mark_invoice_paid_from_stripe(
         invoice=invoice,

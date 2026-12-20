@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from decimal import Decimal
 
 from django.conf import settings
-from django.core.exceptions import ValidationError
+from rest_framework.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
@@ -195,14 +195,24 @@ def shift_route_etas(route: DispatchRoute, delay_minutes: float) -> None:
         stop.save(update_fields=['eta_at'])
 
 
+LIVE_RUN_STATUSES = (DispatchRun.Status.SCHEDULED, DispatchRun.Status.IN_PROGRESS)
+# Each candidate costs one solver call; keep the request well under gunicorn's timeout.
+MAX_DETOUR_CANDIDATES = 15
+DETOUR_TIME_LIMIT_S = 1
+
+
+def _require_live_run(run: DispatchRun) -> None:
+    if run.status not in LIVE_RUN_STATUSES:
+        raise ValidationError({'status': 'This run is not scheduled or in progress.'})
+
+
 @transaction.atomic
 def start_route(route: DispatchRoute, *, crew_user) -> DispatchRoute:
     m = route.crew_membership
     if m.user_id != crew_user.id:
         raise ValidationError({'detail': 'Not your route.'})
     run = route.run
-    if run.status == DispatchRun.Status.CANCELLED:
-        raise ValidationError({'status': 'Run was cancelled.'})
+    _require_live_run(run)
     if route.status == DispatchRoute.Status.DONE:
         raise ValidationError({'status': 'Route already finished.'})
     now = timezone.now()
@@ -222,6 +232,7 @@ def complete_stop(stop: DispatchRunStop, *, crew_user) -> DispatchRunStop:
         raise ValidationError({'detail': 'Not your stop.'})
     if stop.status != DispatchRunStop.Status.PENDING:
         raise ValidationError({'status': 'Stop is not pending.'})
+    _require_live_run(route.run)
     now = timezone.now()
     planned = stop.eta_at
     delay = 0.0
@@ -253,9 +264,25 @@ def complete_stop(stop: DispatchRunStop, *, crew_user) -> DispatchRunStop:
     return stop
 
 
+def _invoicing_user(run: DispatchRun):
+    """Crew can't issue invoices; bill as the run's creator, or the owner."""
+    from .permissions import is_org_staff
+
+    if run.created_by_id and is_org_staff(run.created_by, run.organization):
+        return run.created_by
+    owner = OrganizationMembership.objects.filter(
+        organization=run.organization, role=OrganizationMembership.Role.OWNER,
+    ).select_related('user').first()
+    if owner is None:
+        raise ValidationError({'detail': 'This business has no owner to issue the invoice.'})
+    return owner.user
+
+
 def _complete_one_time_stop(stop: DispatchRunStop, *, crew_user) -> None:
     from .invoice_services import issue_or_update_invoice
     from .notifications import notify_booking_completed
+
+    billing_user = _invoicing_user(stop.run)
 
     booking = stop.booking
     now = timezone.now()
@@ -266,7 +293,7 @@ def _complete_one_time_stop(stop: DispatchRunStop, *, crew_user) -> None:
         ):
             booking.status = Booking.Status.COMPLETED
             booking.save(update_fields=['status', 'updated_at'])
-        issue_or_update_invoice(booking, staff_user=crew_user)
+        issue_or_update_invoice(booking, staff_user=billing_user)
         notify_booking_completed(booking)
         return
 
@@ -301,7 +328,7 @@ def _complete_one_time_stop(stop: DispatchRunStop, *, crew_user) -> None:
     booking.save()
     stop.booking = booking
     stop.save(update_fields=['booking'])
-    issue_or_update_invoice(booking, staff_user=crew_user)
+    issue_or_update_invoice(booking, staff_user=billing_user)
     notify_booking_completed(booking)
 
 
@@ -310,6 +337,9 @@ def skip_stop(stop: DispatchRunStop, *, crew_user, reason: str = '') -> Dispatch
     route = stop.route
     if not route or route.crew_membership.user_id != crew_user.id:
         raise ValidationError({'detail': 'Not your stop.'})
+    if stop.status != DispatchRunStop.Status.PENDING:
+        raise ValidationError({'status': 'Stop is not pending.'})
+    _require_live_run(route.run)
     stop.status = DispatchRunStop.Status.SKIPPED
     stop.skip_reason = (reason or '')[:200]
     stop.done_at = timezone.now()
@@ -322,6 +352,23 @@ def skip_stop(stop: DispatchRunStop, *, crew_user, reason: str = '') -> Dispatch
     return stop
 
 
+def _reencode_jpeg(data: bytes) -> bytes:
+    """Accept only real images; re-encoding drops EXIF (including GPS of the customer's home)."""
+    from io import BytesIO
+
+    from PIL import Image
+
+    try:
+        with Image.open(BytesIO(data)) as img:
+            if (img.format or '').upper() not in {'JPEG', 'PNG', 'WEBP', 'MPO', 'HEIF', 'HEIC'}:
+                raise ValueError('unsupported format')
+            out = BytesIO()
+            img.convert('RGB').save(out, format='JPEG', quality=85)
+    except Exception as exc:  # noqa: BLE001 - any decode failure is an invalid upload
+        raise ValidationError({'photos': 'Use a JPEG, PNG, or WebP photo.'}) from exc
+    return out.getvalue()
+
+
 def save_stop_photo(stop: DispatchRunStop, *, uploaded_by, file_obj) -> DispatchStopPhoto:
     org = stop.run.organization
     if stop.photos.count() >= DispatchStopPhoto.MAX_PER_STOP:
@@ -331,9 +378,10 @@ def save_stop_photo(stop: DispatchRunStop, *, uploaded_by, file_obj) -> Dispatch
             'photos': 'Photo quota reached (200). Delete old photos to upload more.',
             'code': 'photo_quota',
         })
-    data = file_obj.read()
+    data = file_obj.read(DispatchStopPhoto.MAX_BYTES + 1)
     if len(data) > DispatchStopPhoto.MAX_BYTES:
         raise ValidationError({'photos': 'Each photo must be 2 MB or smaller.'})
+    data = _reencode_jpeg(data)
     root = getattr(settings, 'PRIVATE_MEDIA_ROOT', None) or os.path.join(
         settings.BASE_DIR, 'private_media'
     )
@@ -382,7 +430,14 @@ def candidates_with_detour(run: DispatchRun) -> list[dict]:
         region=region,
         is_active=True,
         frequency=ServiceProperty.Frequency.ONE_TIME,
-    ).exclude(id__in=already)
+    ).exclude(id__in=already).select_related('customer').order_by('id')[:MAX_DETOUR_CANDIDATES]
+    try:
+        base_span = float(solve(
+            depot, seasonal,
+            vehicles=n_vehicles, speed_kmh=speed, road_factor=factor, time_limit_s=DETOUR_TIME_LIMIT_S,
+        )['totals']['span_min'])
+    except ValueError:
+        base_span = None
     out = []
     for p in one_times:
         if p.latitude is None or p.longitude is None:
@@ -394,10 +449,16 @@ def candidates_with_detour(run: DispatchRun) -> list[dict]:
             })
             continue
         cand = stop_payload_from_property(p)
-        detour = solo_detour_minutes(
-            depot, seasonal, cand,
-            vehicles=n_vehicles, speed_kmh=speed, road_factor=factor,
-        )
+        detour = None
+        if base_span is not None:
+            try:
+                detour = solo_detour_minutes(
+                    depot, seasonal, cand,
+                    vehicles=n_vehicles, speed_kmh=speed, road_factor=factor,
+                    base_span_min=base_span, time_limit_s=DETOUR_TIME_LIMIT_S,
+                )
+            except ValueError:
+                detour = None
         out.append({
             'property_id': p.id,
             'address': p.service_address_line1,
@@ -405,7 +466,7 @@ def candidates_with_detour(run: DispatchRun) -> list[dict]:
             'work_type': p.work_type,
             'house_type': p.house_type,
             'service_minutes': p.resolve_service_minutes(),
-            'solo_detour_min': round(detour, 1),
+            'solo_detour_min': round(detour, 1) if detour is not None else None,
             'needs_geocode': False,
         })
     return out

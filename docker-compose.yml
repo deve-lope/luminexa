@@ -44,6 +44,8 @@ services:
       DJANGO_SETTINGS_MODULE: luminexa.settings
       RUN_DB_MIGRATE: "1"
       CELERY_BROKER_URL: redis://redis:6379/0
+      # Shared cache so rate limits count across all workers.
+      CACHE_URL: redis://redis:6379/1
       CELERY_RESULT_BACKEND: redis://redis:6379/0
       # PUBLIC_APP_URL comes from .env.docker.prod (must be your real site for Stripe returns)
     depends_on:
@@ -78,6 +80,8 @@ services:
       DJANGO_SETTINGS_MODULE: luminexa.settings
       RUN_DB_MIGRATE: "0"
       CELERY_BROKER_URL: redis://redis:6379/0
+      # Shared cache so rate limits count across all workers.
+      CACHE_URL: redis://redis:6379/1
       CELERY_RESULT_BACKEND: redis://redis:6379/0
     depends_on:
       db:
@@ -102,6 +106,8 @@ services:
       DJANGO_SETTINGS_MODULE: luminexa.settings
       RUN_DB_MIGRATE: "0"
       CELERY_BROKER_URL: redis://redis:6379/0
+      # Shared cache so rate limits count across all workers.
+      CACHE_URL: redis://redis:6379/1
       CELERY_RESULT_BACKEND: redis://redis:6379/0
     depends_on:
       db:

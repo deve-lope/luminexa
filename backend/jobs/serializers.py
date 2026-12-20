@@ -155,6 +155,7 @@ class OrganizationSerializer(serializers.ModelSerializer):
         )
         read_only_fields = (
             'id', 'public_ref', 'created_at', 'updated_at', 'snow_extra_crew_seats',
+            'slug', 'is_active',
         )
 
     def validate_cancel_cutoff_hours(self, value):
@@ -486,8 +487,8 @@ class CustomerNotificationSerializer(serializers.ModelSerializer):
 class CustomerServiceInquiryCreateSerializer(serializers.Serializer):
     service_id = serializers.IntegerField(required=False, allow_null=True)
     service_label = serializers.CharField(max_length=200, required=False, allow_blank=True, default='')
-    message = serializers.CharField(required=False, allow_blank=True, default='')
-    service_address = serializers.CharField(required=False, allow_blank=True, default='')
+    message = serializers.CharField(required=False, allow_blank=True, default='', max_length=4000)
+    service_address = serializers.CharField(required=False, allow_blank=True, default='', max_length=500)
     preferred_date = serializers.DateField(required=False, allow_null=True)
 
     def validate_message(self, value):
@@ -1282,6 +1283,8 @@ class BookingSerializer(serializers.ModelSerializer):
             'start_at': {'required': False},
             'end_at': {'required': False},
             'customer': {'required': False},
+            'customer_notes': {'max_length': 4000},
+            'service_address': {'max_length': 500},
         }
 
     def get_reference(self, obj):
@@ -1475,8 +1478,8 @@ class BatchBookingItemSerializer(serializers.Serializer):
         required=False,
         allow_null=True,
     )
-    customer_notes = serializers.CharField(required=False, allow_blank=True, default='')
-    service_address = serializers.CharField(required=False, allow_blank=True, default='')
+    customer_notes = serializers.CharField(required=False, allow_blank=True, default='', max_length=4000)
+    service_address = serializers.CharField(required=False, allow_blank=True, default='', max_length=500)
     quote_answers = serializers.JSONField(required=False)
 
 
@@ -1494,8 +1497,8 @@ class BatchBookingSerializer(serializers.Serializer):
         many=True,
         required=False,
     )
-    customer_notes = serializers.CharField(required=False, allow_blank=True, default='')
-    service_address = serializers.CharField(required=False, allow_blank=True, default='')
+    customer_notes = serializers.CharField(required=False, allow_blank=True, default='', max_length=4000)
+    service_address = serializers.CharField(required=False, allow_blank=True, default='', max_length=500)
 
     def validate_bookings(self, items):
         if not items:
@@ -1659,8 +1662,8 @@ class ProviderBookSerializer(serializers.Serializer):
     )
     start_at = serializers.DateTimeField(required=False)
     end_at = serializers.DateTimeField(required=False)
-    customer_notes = serializers.CharField(required=False, allow_blank=True, default='')
-    service_address = serializers.CharField(required=False, allow_blank=True, default='')
+    customer_notes = serializers.CharField(required=False, allow_blank=True, default='', max_length=4000)
+    service_address = serializers.CharField(required=False, allow_blank=True, default='', max_length=500)
 
     def validate(self, attrs):
         slot = attrs.get('slot_id')
@@ -1715,7 +1718,7 @@ class OrgCustomerSerializer(serializers.Serializer):
     customer_status = serializers.CharField(allow_blank=True)
     cancel_count = serializers.IntegerField(required=False, default=0)
     no_show_count = serializers.IntegerField(required=False, default=0)
-    provider_notes = serializers.CharField(required=False, allow_blank=True, default='')
+    provider_notes = serializers.CharField(required=False, allow_blank=True, default='', max_length=4000)
     outstanding_balance = serializers.CharField(required=False, allow_null=True)
     completed_bookings = serializers.IntegerField(required=False, default=0)
     referral_earned_total = serializers.CharField(required=False, default='0.00')

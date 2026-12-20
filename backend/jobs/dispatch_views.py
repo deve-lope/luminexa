@@ -55,8 +55,6 @@ def _org(user, slug, *, owner=False, staff=False, crew=False):
     org = Organization.objects.filter(slug=slug).first()
     if not org:
         raise ValidationError({'detail': 'Organization not found.'})
-    require_snow_org(org)
-    require_provider_subscription(org)
     m = membership_for(user, org)
     if owner and (not m or m.role != OrganizationMembership.Role.OWNER):
         raise PermissionDenied('Owner only.')
@@ -71,6 +69,9 @@ def _org(user, slug, *, owner=False, staff=False, crew=False):
             OrganizationMembership.Role.CREW,
         ):
             raise PermissionDenied('Not a member.')
+    # Only after membership, so outsiders can't probe a business's mode or subscription.
+    require_snow_org(org)
+    require_provider_subscription(org)
     return org, m
 
 
@@ -399,6 +400,17 @@ class DispatchCrewAPIView(APIView):
         email = (request.data.get('email') or '').strip().lower()
         if not email:
             raise ValidationError({'email': 'Required.'})
+        on_team = OrganizationMembership.objects.filter(
+            organization=org,
+            user__email__iexact=email,
+            role__in=(
+                OrganizationMembership.Role.OWNER,
+                OrganizationMembership.Role.STAFF,
+                OrganizationMembership.Role.CREW,
+            ),
+        ).exists()
+        if on_team:
+            raise ValidationError({'email': 'This person is already on your team.'})
         if OrganizationMembership.crew_seats_used(org) >= OrganizationMembership.crew_seats_allowed(org):
             raise ValidationError({
                 'detail': 'No free crew seats. Add seats ($15/mo) or remove a crew member.',
@@ -592,7 +604,11 @@ class DispatchRunDetailAPIView(APIView):
         if 'crew_membership_ids' in request.data:
             run.routes.all().delete()
             for i, mid in enumerate(request.data['crew_membership_ids'] or []):
-                memb = OrganizationMembership.objects.filter(organization=org, pk=mid).first()
+                memb = OrganizationMembership.objects.filter(
+                    organization=org,
+                    pk=mid,
+                    role__in=(OrganizationMembership.Role.CREW, OrganizationMembership.Role.OWNER),
+                ).first()
                 if memb:
                     DispatchRoute.objects.create(run=run, crew_membership=memb, vehicle_index=i)
         if 'add_property_ids' in request.data:

@@ -105,10 +105,18 @@ class PublicGigHTMLView(View):
                 'accepting_bids': accepting,
                 'title_tag': title_tag,
                 'meta_description': meta_description,
-                'json_ld': json.dumps(json_ld, ensure_ascii=False),
+                'json_ld': _script_safe_json(json_ld),
                 'city_display': 'Ottawa' if expected_city == 'ottawa' else 'Toronto',
             },
         )
+
+
+_JSON_SCRIPT_ESCAPES = {ord('<'): '\\u003C', ord('>'): '\\u003E', ord('&'): '\\u0026'}
+
+
+def _script_safe_json(value):
+    """JSON for an inline <script> block: user text can't close the tag or start markup."""
+    return json.dumps(value, ensure_ascii=False).translate(_JSON_SCRIPT_ESCAPES)
 
 
 class SitemapXmlView(View):

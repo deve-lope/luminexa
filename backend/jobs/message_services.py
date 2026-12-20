@@ -2,6 +2,8 @@ from django.db.models import Q
 from django.utils import timezone
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
+from businesses.models import OrganizationMembership
+
 from .datetime_display import format_booking_when
 from .models import OrgCustomerConversation, ServiceRequestMessage
 from .permissions import is_org_staff
@@ -738,6 +740,22 @@ def _notify_new_message(message, *, create_in_app=True):
             )
 
 
+MAX_MESSAGE_LENGTH = 4000
+
+
+def _reject_blocked_customer(conversation, sender):
+    if sender.id != conversation.customer_id:
+        return
+    blocked = OrganizationMembership.objects.filter(
+        organization=conversation.organization,
+        user=sender,
+        role=OrganizationMembership.Role.CUSTOMER,
+        customer_status=OrganizationMembership.CustomerStatus.BLOCKED,
+    ).exists()
+    if blocked:
+        raise PermissionDenied('This business is not accepting messages from you.')
+
+
 def post_conversation_message(
     *,
     conversation,
@@ -758,7 +776,10 @@ def post_conversation_message(
             organization=conversation.organization,
             customer=conversation.customer,
         )
+        _reject_blocked_customer(conversation, sender)
     text = (body or '').strip()
+    if len(text) > MAX_MESSAGE_LENGTH:
+        raise ValidationError({'body': f'Messages can be at most {MAX_MESSAGE_LENGTH} characters.'})
     if attachment:
         from luminexa.uploads import validate_chat_attachment
 

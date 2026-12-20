@@ -1,3 +1,6 @@
+import uuid
+from datetime import timedelta
+
 from django.utils import timezone
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.permissions import IsAuthenticated
@@ -5,6 +8,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import OrganizationMembership, StaffInvitation
+
+STAFF_INVITE_TTL_DAYS = 14
 
 
 class AcceptStaffInviteAPIView(APIView):
@@ -14,9 +19,15 @@ class AcceptStaffInviteAPIView(APIView):
         token = (request.data.get('token') or '').strip()
         if not token:
             raise ValidationError({'token': 'Required.'})
-        invite = StaffInvitation.objects.filter(token=token, accepted_at__isnull=True).select_related(
-            'organization',
-        ).first()
+        try:
+            token = uuid.UUID(token)
+        except ValueError:
+            raise ValidationError({'detail': 'Invalid or expired invitation.'})
+        invite = StaffInvitation.objects.filter(
+            token=token,
+            accepted_at__isnull=True,
+            created_at__gte=timezone.now() - timedelta(days=STAFF_INVITE_TTL_DAYS),
+        ).select_related('organization').first()
         if not invite:
             raise ValidationError({'detail': 'Invalid or expired invitation.'})
         if request.user.email.lower() != invite.email.lower():
@@ -66,6 +77,9 @@ class AcceptStaffInviteAPIView(APIView):
                     'code': 'crew_limit_reached',
                 })
 
+        existing = OrganizationMembership.objects.filter(organization=org, user=request.user).first()
+        if existing is not None and existing.role == OrganizationMembership.Role.OWNER:
+            raise ValidationError({'detail': 'You already own this business.'})
         OrganizationMembership.objects.update_or_create(
             organization=org,
             user=request.user,

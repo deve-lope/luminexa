@@ -9,7 +9,8 @@ SECRET_KEY = config('DJANGO_SECRET_KEY', default='')
 if not SECRET_KEY:
     raise ValueError('DJANGO_SECRET_KEY environment variable is required')
 
-DEBUG = config('DEBUG', default='True').lower() == 'true'
+DEBUG = config('DEBUG', default='False').lower() == 'true'
+TESTING = len(sys.argv) > 1 and sys.argv[1] == 'test'
 # Serve /media/ via Django (required when DEBUG=False, e.g. Docker prod-local).
 # Non-public paths require auth; see luminexa.media_views.PUBLIC_MEDIA_PREFIXES.
 SERVE_MEDIA = config('SERVE_MEDIA', default='True').lower() == 'true'
@@ -156,11 +157,17 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',
     ],
+    # Baseline limits for every view without its own throttle_classes (bot scraping / enumeration).
+    'DEFAULT_THROTTLE_CLASSES': [] if TESTING else [
+        'luminexa.throttles.AnonBurstThrottle',
+        'luminexa.throttles.AnonSustainedThrottle',
+        'luminexa.throttles.UserBurstThrottle',
+    ],
     'DEFAULT_THROTTLE_RATES': {
         'anon_burst': config('THROTTLE_ANON_BURST', default='120/minute'),
         'anon_sustained': config('THROTTLE_ANON_SUSTAINED', default='5000/day'),
         'user_burst': config('THROTTLE_USER_BURST', default='600/minute'),
-        'login': '1000/minute' if 'test' in sys.argv else '20/minute',
+        'login': '1000/minute' if TESTING else '20/minute',
         'register': '10/hour',
         'password_reset': '10/hour',
         'booking_create': '60/hour',
@@ -247,6 +254,16 @@ else:
         'EMAIL_BACKEND',
         default='django.core.mail.backends.console.EmailBackend',
     )
+
+# Shared cache so rate limits count across all gunicorn workers.
+CACHE_URL = config('CACHE_URL', default='')
+if CACHE_URL:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+            'LOCATION': CACHE_URL,
+        }
+    }
 
 CELERY_BROKER_URL = config('CELERY_BROKER_URL', default='redis://localhost:6379/0')
 CELERY_RESULT_BACKEND = config('CELERY_RESULT_BACKEND', default=CELERY_BROKER_URL)

@@ -987,6 +987,7 @@ class BookingLifecycleTests(TestCase):
         self.assertEqual(booking.status, Booking.Status.REQUESTED)
 
     def test_public_customer_view_token_shows_booking_without_login(self):
+        self._make_customer_member()
         self._auth(self.provider)
         res = self.client.post(
             '/api/v1/bookings/',
@@ -1088,7 +1089,15 @@ class BookingLifecycleTests(TestCase):
         self.assertEqual(booking.customer_id, self.customer.id)
         self.assertEqual(User.objects.filter(email__iexact=self.customer.email).count(), 1)
 
+    def _make_customer_member(self):
+        OrganizationMembership.objects.get_or_create(
+            organization=self.org,
+            user=self.customer,
+            defaults={'role': OrganizationMembership.Role.CUSTOMER},
+        )
+
     def _provider_direct_token(self):
+        self._make_customer_member()
         start = timezone.now() + timedelta(days=5)
         end = start + timedelta(hours=1)
         self._auth(self.provider)

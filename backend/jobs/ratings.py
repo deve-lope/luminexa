@@ -45,6 +45,10 @@ def customer_can_rate_service(service, user):
         return False
     if service.reviews.filter(customer=user).exists():
         return False
+    from .permissions import is_org_staff
+
+    if is_org_staff(user, service.organization):
+        return False
     return service.bookings.filter(
         customer=user,
         status=service.bookings.model.Status.COMPLETED,

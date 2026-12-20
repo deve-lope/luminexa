@@ -185,12 +185,10 @@ class LoginOtpVerifyAPIView(APIView):
         email = normalize_email(serializer.validated_data['email'])
         code = serializer.validated_data['code']
         user = User.objects.filter(email__iexact=email).first()
-        if not user or not user.is_active:
+        # One message for every failure so the response can't reveal which emails
+        # belong to password (business) accounts.
+        if not user or not user.is_active or user_uses_password_login(user):
             raise ValidationError({'detail': 'Invalid or expired code.'})
-        if user_uses_password_login(user):
-            raise ValidationError(
-                {'detail': 'This account uses a password. Sign in with your password instead.'}
-            )
         if not verify_login_code(email, code):
             raise ValidationError({'detail': 'Invalid or expired code.'})
         if not user.email_verified:

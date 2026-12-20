@@ -7,6 +7,7 @@ import hmac
 import secrets
 
 from django.conf import settings
+from django.core.cache import cache
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from rest_framework.exceptions import PermissionDenied
@@ -18,6 +19,22 @@ from businesses.models import Organization, OrganizationMembership
 
 from . import quickbooks_services, stripe_services
 from .permissions import membership_for
+
+QBO_STATE_TTL_SECONDS = 600
+
+
+def _state_cache_key(nonce: str) -> str:
+    return f'qbo_connect_state:{nonce}'
+
+
+def _signed_in_user(request):
+    from accounts.authentication import CookieTokenAuthentication
+
+    try:
+        result = CookieTokenAuthentication().authenticate(request)
+    except Exception:
+        return None
+    return result[0] if result else None
 
 
 def _org_for_owner(user, slug: str) -> Organization:
@@ -54,7 +71,15 @@ class QuickBooksConnectAPIView(APIView):
 
     def post(self, request, slug):
         org = _org_for_owner(request.user, slug)
-        state = _sign_state(org.id, secrets.token_urlsafe(12))
+        nonce = secrets.token_urlsafe(16)
+        # Single-use, short-lived, and tied to the owner who started it, so a connect
+        # link can't be sent to someone else to attach their books to this business.
+        cache.set(
+            _state_cache_key(nonce),
+            {'org_id': org.id, 'user_id': request.user.id},
+            QBO_STATE_TTL_SECONDS,
+        )
+        state = _sign_state(org.id, nonce)
         url = quickbooks_services.build_connect_url(org=org, state=state)
         return Response({'url': url})
 
@@ -70,8 +95,19 @@ class QuickBooksCallbackAPIView(APIView):
         code = request.query_params.get('code')
         realm_id = request.query_params.get('realmId') or request.query_params.get('realm_id')
         state = request.query_params.get('state') or ''
-        org_id, _nonce = _parse_state(state)
-        org = Organization.objects.filter(pk=org_id).first() if org_id else None
+        org_id, nonce = _parse_state(state)
+        org = None
+        if org_id and nonce:
+            saved = cache.get(_state_cache_key(nonce))
+            cache.delete(_state_cache_key(nonce))
+            user = _signed_in_user(request)
+            if (
+                saved
+                and saved.get('org_id') == org_id
+                and user is not None
+                and saved.get('user_id') == user.id
+            ):
+                org = Organization.objects.filter(pk=org_id).first()
 
         base = (getattr(settings, 'PUBLIC_APP_URL', None) or 'http://localhost:3000').rstrip('/')
         billing_path = (

@@ -78,6 +78,10 @@ def _parse_calendar_month(request):
         return None, None, Response(
             {'detail': 'Month must be 1–12.'}, status=status.HTTP_400_BAD_REQUEST,
         )
+    if year < 2000 or year > 2100:
+        return None, None, Response(
+            {'detail': 'Invalid year or month.'}, status=status.HTTP_400_BAD_REQUEST,
+        )
     return year, month, None
 
 
